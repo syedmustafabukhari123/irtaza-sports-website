@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://syedmustafabukhari123.github.io/irtaza-sports-website/sitemap.xml
