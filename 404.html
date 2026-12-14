@@ -368,8 +368,13 @@
      inside the column and the control row runs along the bottom.
      No stacking, no boxed photo, no empty bands. */
   @media(max-width:959px){
-    .hero-inner{min-height:600px;padding-top:30px;padding-bottom:20px}
-    .hero-copy{max-width:56%}
+    /* top-aligned, content-height hero: the old 600px floor plus the
+       copy's vertical centring left a tall empty band above the
+       kicker on phones (the reported extra space) — the copy now
+       starts right under the header and the hero is only as tall
+       as its content plus the control row */
+    .hero-inner{min-height:0;padding-top:16px;padding-bottom:20px}
+    .hero-copy{max-width:56%;justify-content:flex-start}
     .hero-kick{font-size:10px;letter-spacing:.18em;line-height:1.8;margin-bottom:12px}
     .hero-h{font-size:clamp(30px,9vw,40px);line-height:1.04}
     .hero-sub{font-size:14px;line-height:1.55;margin-top:14px;max-width:290px}
@@ -408,6 +413,11 @@
      of the 52% copy column — with the full figure on screen, and
      the gradient above is already at zero by 44%. */
   @media(max-width:520px){
+    /* the photo is sized by width here (118vw wide, 1200×1300
+       frame ≈ 127.8vw tall) and anchored to the bottom, so the
+       hero keeps at least that height — the full player stays on
+       screen, uncropped, while the copy stays pinned to the top */
+    .hero-inner{min-height:127.8vw}
     /* narrower dashes so the group can centre under the player
        (centre ≈24% of the width in from the right edge) without
        spilling off either side of a small screen */
