@@ -287,7 +287,7 @@
      (measured), and every breakpoint below is sized from that:
      the copy column always ends before the player's left edge. */
   .hero{position:relative;color:var(--text);background:#f1ebdd;overflow:hidden}
-  .hero-inner{position:relative;z-index:3;display:flex;flex-direction:column;min-height:660px;padding-top:54px;padding-bottom:26px}
+  .hero-inner{position:relative;z-index:3;display:flex;flex-direction:column;min-height:660px;padding-top:54px;padding-bottom:61px}
   .hero-copy{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:640px;min-width:0}
   .hero-kick{color:var(--red);margin-bottom:18px}
   .hero-h{font-family:var(--body);text-transform:none;font-weight:800;letter-spacing:-.02em;line-height:1.05;font-size:var(--fs-hero);color:var(--text);margin:0}
@@ -332,23 +332,30 @@
   .h-slide.out-r{transform:translateX(104%);z-index:1;transition:transform 1.05s cubic-bezier(.22,.9,.28,1)}
   .h-slide.pre-l{transform:translateX(-104%)}
   .hero.rm .h-slide{transition:none!important}
-  /* control row along the bottom of the hero, over the photo:
-     the red sport tag sits on the left in this row; the segmented
-     progress dashes are taken out of the flow (see .hero-dots)
-     and centred under the player figure on the right */
-  .hero-controls{display:flex;align-items:center;justify-content:flex-start;gap:var(--sp-3);flex-wrap:wrap;row-gap:10px}
-  .hero-tag{background:var(--red);color:#fff;font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;line-height:1.35;padding:9px 15px;border-radius:var(--r-pill);pointer-events:none;box-shadow:0 10px 22px rgba(10,6,0,.22);min-width:0}
+  /* control stack along the bottom of the hero, over the photo:
+     the segmented progress dashes and the red sport tag form one
+     stack centred under the player figure on the right — dashes
+     on top, the tag pill directly below them (the tag used to sit
+     bottom-left; it now rides under the dashes, pushed to the
+     player's side with them). The stack is centred on the
+     player's axis: its centre is parked 300px from the hero's
+     right edge (right offset + translateX(50%)), so the tag
+     stays centred under the dashes whatever its text length.
+     The hero-inner bottom padding grew by the old control row's
+     height when the tag left the flow, so the copy above keeps
+     its exact centred position. */
+  .hero-stack{position:absolute;z-index:4;right:300px;bottom:16px;transform:translateX(50%);display:flex;flex-direction:column;align-items:center;gap:7px}
+  .hero-tag{background:var(--red);color:#fff;font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;line-height:1.35;padding:9px 15px;border-radius:var(--r-pill);pointer-events:none;box-shadow:0 10px 22px rgba(10,6,0,.22);min-width:0;text-align:center;white-space:nowrap}
   /* segmented progress dashes — the active segment fills in red
      over the slide's hold time, watched segments stay full; the
-     fill pauses with the slider on hover / focus. The group is
-     positioned against the HERO itself (not the centred wrap),
-     centred under the player: on desktop the height-sized photo
-     parks the player's centre ≈300px from the hero's right edge
-     at any viewport width, so the group's centre is parked the
-     same distance from the right (right offset + half the group
-     width, 140px). Smaller breakpoints re-tune the offset for
+     fill pauses with the slider on hover / focus. The group sits
+     in the .hero-stack (see above), centred under the player: on
+     desktop the height-sized photo parks the player's centre
+     ≈300px from the hero's right edge at any viewport width, and
+     the stack's centre is parked the same distance from the
+     right. Smaller breakpoints re-tune the stack's offset for
      their photo geometry in the media queries below. */
-  .hero-dots{position:absolute;z-index:4;right:160px;bottom:30px;display:flex;align-items:center;gap:7px;flex-shrink:0}
+  .hero-dots{display:flex;align-items:center;gap:7px;flex-shrink:0}
   .h-dot{position:relative;width:34px;height:26px;border:0;background:transparent;padding:0;display:flex;align-items:center;flex-shrink:0}
   .h-dot::before{content:"";display:block;width:100%;height:4px;border-radius:var(--r-pill);background:#ddd3ba;transition:background .3s}
   .h-dot:hover::before{background:#c6b992}
@@ -373,7 +380,7 @@
        kicker on phones (the reported extra space) — the copy now
        starts right under the header and the hero is only as tall
        as its content plus the control row */
-    .hero-inner{min-height:0;padding-top:16px;padding-bottom:20px}
+    .hero-inner{min-height:0;padding-top:16px;padding-bottom:51px}
     .hero-copy{max-width:56%;justify-content:flex-start}
     .hero-kick{font-size:10px;letter-spacing:.18em;line-height:1.8;margin-bottom:12px}
     .hero-h{font-size:clamp(30px,9vw,40px);line-height:1.04}
@@ -381,22 +388,26 @@
     .hero-cta{margin-top:20px;gap:9px}
     .hero-cta .btn{padding:11px 16px;font-size:12.5px;letter-spacing:.1em;min-height:44px}
     .hero-tag{font-size:11px;letter-spacing:.06em;padding:8px 12px}
-    /* dashes stay centred under the player: the photo is pushed
-       18% off the right edge here, which parks the player's centre
-       ≈130px from the hero's right edge (group centre = right
-       offset + half the 210px group width) */
+    /* the stack's right edge keeps the dashes exactly where they
+       were (right edge 25px from the hero's right edge, centred
+       under the player: the photo is pushed 18% off the right
+       edge here, which parks the player's centre ≈130px from the
+       right edge = the dashes' centre). The tag is wider than the
+       dashes, so the stack right-aligns: the tag hangs below the
+       dashes toward the left instead of spilling off the right
+       edge of the screen */
     .h-dot{width:24px}
-    .hero-dots{right:25px;bottom:22px}
+    .hero-stack{right:25px;bottom:12px;transform:none;align-items:flex-end;gap:6px}
     .h-slide img{right:-18%}
     .hero-shade{background:linear-gradient(90deg,rgba(241,235,221,.96) 0%,rgba(241,235,221,.9) 30%,rgba(241,235,221,.38) 44%,rgba(241,235,221,0) 56%)}
   }
   @media(max-width:620px){
     .h-dot{width:24px}
-    /* the tag pill spans most of this row, so the dashes ride one
-       row up — still centred under the player (photo pushed 30%
-       off the right parks his centre ≈105px from the right edge,
-       the group's half width), clear of the tag */
-    .hero-dots{right:0;bottom:64px}
+    /* the stack rides in the bottom strip: dashes on top, tag
+       directly below them, right-aligned under the player (photo
+       pushed 30% off the right parks his centre ≈105px from the
+       right edge, the dashes' centre) */
+    .hero-stack{right:10px}
     .hero-copy{max-width:52%}
     .hero-h{font-size:clamp(20px,6.4vw,30px);line-height:1.06}
     .hero-sub{font-size:13.5px;max-width:100%;margin-top:12px}
@@ -420,9 +431,12 @@
     .hero-inner{min-height:127.8vw}
     /* narrower dashes so the group can centre under the player
        (centre ≈24% of the width in from the right edge) without
-       spilling off either side of a small screen */
+       spilling off either side of a small screen; the tag shrinks
+       a touch too, so the longest slide name still fits the
+       width hanging left from the stack's right edge */
     .h-dot{width:20px}
-    .hero-dots{right:11px;bottom:64px}
+    .hero-stack{right:11px}
+    .hero-tag{font-size:10.5px;letter-spacing:.05em;padding:7px 11px}
     .h-slide img{top:auto;bottom:0;height:auto;width:118vw;right:-34vw;transform-origin:55% 50%;
       -webkit-mask-image:linear-gradient(to right,transparent 0,#000 100px);
       mask-image:linear-gradient(to right,transparent 0,#000 100px)}
@@ -857,12 +871,12 @@
           <a class="btn btn-line-dark" href="#customize" data-nav="customize">Design Your Kit</a>
         </div>
       </div>
-      <div class="hero-controls">
-        <div class="hero-tag" id="heroTag">Basketball · IS-BSK-01 · Pro Sublimation Set</div>
-      </div>
       <span class="sr-only" role="status" id="heroLive">Slide 1 of 7: Basketball uniform</span>
     </div>
-    <div class="hero-dots" id="heroDots" role="group" aria-label="Choose hero slide"></div>
+    <div class="hero-stack">
+      <div class="hero-dots" id="heroDots" role="group" aria-label="Choose hero slide"></div>
+      <div class="hero-tag" id="heroTag">Basketball · IS-BSK-01 · Pro Sublimation Set</div>
+    </div>
   </section>
 
   <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
@@ -1931,7 +1945,7 @@ function observeReveals(){
         sub=hero.querySelector(".hero-sub"),
         ctas=hero.querySelectorAll(".hero-cta .btn"),
         stage=document.getElementById("heroStage"),
-        controls=hero.querySelector(".hero-controls"),
+        controls=hero.querySelector(".hero-tag"),
         dotsEl=hero.querySelector(".hero-dots");
     var tl=gsap.timeline({defaults:{ease:"power3.out"}});
     if (kick) tl.from(kick, {y:14, opacity:0, duration:.55}, 0);
