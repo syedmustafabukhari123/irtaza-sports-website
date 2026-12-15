@@ -157,13 +157,77 @@
   nav.main>div,nav.main>a{display:flex;align-items:center}
   .nlink{font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em;font-size:15px;font-weight:500;color:var(--text);text-decoration:none;padding:0 18px;height:76px;display:flex;align-items:center;gap:6px;background:none;border:0}
   .nlink:hover{color:var(--red)}
+  /* ---------- Products mega-menu (desktop) ----------
+     A wide, centred panel under the header showing ALL 17
+     categories at once — no scrolling inside the panel.
+     Each item is a compact card: category thumbnail, name,
+     design count and an arrow that slides in on hover.
+     The panel is anchored to the header (the .dd wrapper is
+     position:static on desktop) so it can centre on the bar
+     instead of hanging off the Products button, and it opens
+     with a soft fade / rise. Below desktop the centre nav is
+     hidden entirely, so this panel never appears on mobile —
+     the mobile menu keeps its own collapsed Products toggle. */
   .dd{position:relative}
-  .dd-panel{position:absolute;top:76px;left:0;background:var(--dd-bg);color:var(--text);min-width:290px;box-shadow:0 24px 50px rgba(0,0,0,.35);display:none;border-top:3px solid var(--red);max-height:70vh;overflow:auto}
+  #ddBtn>span{display:inline-block;transition:transform .25s ease}
+  .dd.open #ddBtn{color:var(--red)}
+  .dd.open #ddBtn>span{transform:rotate(180deg)}
+  .dd-panel{position:absolute;top:76px;left:0;background:var(--dd-bg);color:var(--text);min-width:290px;box-shadow:0 24px 50px rgba(0,0,0,.35);display:none;border-top:3px solid var(--red);z-index:70}
   .dd.open .dd-panel{display:block}
   @media(hover:hover) and (min-width:1024px){.dd:hover .dd-panel{display:block}}
-  .dd-panel a{display:flex;justify-content:space-between;align-items:center;padding:13px 20px;text-decoration:none;font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:14px;border-bottom:1px solid var(--dd-line);min-height:44px}
-  .dd-panel a:hover{background:var(--bg-cream);color:var(--red-d)}
-  .dd-panel a small{color:var(--mut);font-family:var(--body);letter-spacing:0;text-transform:none}
+  @media(min-width:1024px){
+    .dd{position:static}
+    .dd-panel{display:block;top:84px;left:50%;width:min(1060px,calc(100% - 48px));min-width:0;
+      background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:16px;
+      box-shadow:0 28px 64px rgba(20,16,4,.22),0 4px 14px rgba(20,16,4,.08);
+      padding:18px 20px 14px;overflow:visible;
+      opacity:0;visibility:hidden;pointer-events:none;
+      transform:translateX(-50%) translateY(10px);
+      transition:opacity .22s ease,transform .22s ease,visibility .22s}
+    .dd.open .dd-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+  }
+  @media(hover:hover) and (min-width:1024px){
+    .dd:hover .dd-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+    /* after a category is chosen the menu must close and STAY
+       closed while the pointer is still over the header — the
+       .dd-suppress flag (set on item click, cleared on mouseleave)
+       wins over the hover rule above */
+    .dd.dd-suppress:hover .dd-panel{opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-50%) translateY(10px)}
+    .dd.dd-suppress:hover #ddBtn{color:var(--text)}
+    .dd.dd-suppress:hover #ddBtn>span{transform:none}
+    .dd:hover #ddBtn{color:var(--red)}
+    .dd:hover #ddBtn>span{transform:rotate(180deg)}
+  }
+  .mega-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 4px 12px;border-bottom:1px solid var(--dd-line)}
+  .mega-head-title{font-family:var(--disp);text-transform:uppercase;letter-spacing:.16em;font-size:13px;font-weight:600;color:var(--text)}
+  .mega-head-title em{font-style:normal;color:var(--red)}
+  .mega-head-count{font-size:12.5px;color:var(--mut);white-space:nowrap}
+  .mega-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:12px}
+  .mega-item{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid transparent;border-radius:12px;text-decoration:none;color:var(--text);min-height:62px;transition:background .18s ease,border-color .18s ease}
+  .mega-item:hover,.mega-item:focus-visible{background:var(--surface-soft);border-color:var(--line);color:var(--text)}
+  .mega-item:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+  .mega-thumb{width:46px;height:46px;flex-shrink:0;border-radius:10px;overflow:hidden;background:var(--surface-soft);border:1px solid var(--dd-line)}
+  .mega-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+  .mega-item:hover .mega-thumb img,.mega-item:focus-visible .mega-thumb img{transform:scale(1.08)}
+  .mega-meta{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+  .mega-name{font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em;font-size:14.5px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .18s ease}
+  .mega-item:hover .mega-name,.mega-item:focus-visible .mega-name{color:var(--red-d)}
+  .mega-count{font-size:12px;color:var(--mut);line-height:1.3}
+  .mega-arrow{color:var(--red);font-size:15px;line-height:1;flex-shrink:0;opacity:0;transform:translateX(-4px);transition:opacity .18s ease,transform .18s ease}
+  .mega-item:hover .mega-arrow,.mega-item:focus-visible .mega-arrow{opacity:1;transform:translateX(0)}
+  .mega-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px;padding:12px 4px 2px;border-top:1px solid var(--dd-line)}
+  .mega-foot span{font-size:13px;color:var(--mut)}
+  .mega-foot-link{font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:600;color:var(--red-d);text-decoration:none;white-space:nowrap}
+  .mega-foot-link:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+  @media(min-width:1024px) and (max-width:1120px){
+    .mega-grid{gap:4px}
+    .mega-item{gap:9px;padding:8px}
+    .mega-name{font-size:13.5px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .dd-panel{transition:none}
+    #ddBtn>span,.mega-thumb img,.mega-arrow{transition:none}
+  }
   .icon-btn{background:none;border:0;color:var(--text);width:48px;height:48px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .icon-btn:hover{color:var(--red)}
   .burger{display:flex}
@@ -843,7 +907,11 @@
       <div><a class="nlink" href="#home" data-nav="home">Home</a></div>
       <div class="dd" id="ddProducts">
         <button class="nlink" id="ddBtn" aria-haspopup="true" aria-expanded="false">Products <span aria-hidden="true">▾</span></button>
-        <div class="dd-panel" id="ddPanel" role="menu"></div>
+        <div class="dd-panel" id="ddPanel" role="menu" aria-label="All product categories">
+          <div class="mega-head"><span class="mega-head-title">Shop by <em>Category</em></span><span class="mega-head-count" id="megaCount">17 categories · 102 designs</span></div>
+          <div class="mega-grid" id="ddGrid"></div>
+          <div class="mega-foot"><span>Every category is made to order — free digital mockup in 24 hours.</span><a class="mega-foot-link" href="#quote" data-nav="quote">Request a Quote →</a></div>
+        </div>
       </div>
       <div><a class="nlink" href="#customize" data-nav="customize">Customize</a></div>
       <div><a class="nlink" href="faq/">FAQ</a></div>
@@ -1446,17 +1514,32 @@ function TILE(id){ return "assets/tile-" + id + ".webp"; }
     a.addEventListener("click", function(e){ e.preventDefault(); openCategory(c.id); });
     g.appendChild(a);
   });
-  var dd=document.getElementById("ddPanel"), mc=document.getElementById("mobileCats"), fc=document.getElementById("footCats");
+  var dd=document.getElementById("ddGrid"), mc=document.getElementById("mobileCats"), fc=document.getElementById("footCats");
+  var megaCount=document.getElementById("megaCount");
+  if (megaCount){
+    var totalDesigns=CATS.reduce(function(n,c){ return n+c.products.length; },0);
+    megaCount.textContent=CATS.length+" categories · "+totalDesigns+" designs";
+  }
   CATS.forEach(function(c){
     [dd, mc, fc].forEach(function(host, hi){
       if (!host) return;
       var link=el(hi===0
-        ? '<a href="#shop/'+c.id+'" data-nav="shop" data-cat="'+c.id+'" role="menuitem">'+c.name+'<small>6 designs</small></a>'
+        ? '<a class="mega-item" href="#shop/'+c.id+'" data-nav="shop" data-cat="'+c.id+'" role="menuitem"><span class="mega-thumb"><img loading="lazy" decoding="async" src="'+smOf(TILE(c.id))+'" alt="" /></span><span class="mega-meta"><span class="mega-name">'+c.name+'</span><span class="mega-count">'+c.products.length+' designs</span></span><span class="mega-arrow" aria-hidden="true">→</span></a>'
         : '<a href="#shop/'+c.id+'" data-nav="shop" data-cat="'+c.id+'">'+c.name+'</a>');
-      link.addEventListener("click", function(e){ e.preventDefault(); openCategory(c.id); });
+      link.addEventListener("click", function(e){
+        e.preventDefault();
+        if (hi===0){
+          var ddWrap=document.getElementById("ddProducts");
+          if (ddWrap){ ddWrap.classList.add("dd-suppress"); ddWrap.classList.remove("open"); }
+          document.getElementById("ddBtn").setAttribute("aria-expanded","false");
+        }
+        openCategory(c.id);
+      });
       host.appendChild(link);
     });
   });
+  var ddWrapEl=document.getElementById("ddProducts");
+  if (ddWrapEl) ddWrapEl.addEventListener("mouseleave", function(){ this.classList.remove("dd-suppress"); });
   var mq=document.getElementById("marqueeTrack");
   var names=CATS.map(function(c){return c.name;}).join(" ✦ ");
   var craft="Made to Order in Sialkot ✦ Sublimation ✦ Tackle Twill ✦ Embroidery ✦ Chenille ✦ ";
@@ -1608,11 +1691,26 @@ document.getElementById("mobileProdToggle").addEventListener("click", function()
   this.setAttribute("aria-expanded", mc.classList.contains("open"));
 });
 document.getElementById("ddBtn").addEventListener("click", function(){
-  var d=document.getElementById("ddProducts"); d.classList.toggle("open");
+  var d=document.getElementById("ddProducts"); d.classList.remove("dd-suppress"); d.classList.toggle("open");
   this.setAttribute("aria-expanded", d.classList.contains("open"));
 });
 document.addEventListener("click", function(e){
-  if (!e.target.closest("#ddProducts")) document.getElementById("ddProducts").classList.remove("open");
+  if (!e.target.closest("#ddProducts")){
+    document.getElementById("ddProducts").classList.remove("open");
+    document.getElementById("ddBtn").setAttribute("aria-expanded","false");
+  }
+});
+document.addEventListener("keydown", function(e){
+  if (e.key==="Escape"){
+    var d=document.getElementById("ddProducts");
+    if (d && d.classList.contains("open")){ d.classList.remove("open"); document.getElementById("ddBtn").setAttribute("aria-expanded","false"); }
+  }
+});
+var megaFootLink=document.querySelector(".mega-foot-link");
+if (megaFootLink) megaFootLink.addEventListener("click", function(){
+  var d=document.getElementById("ddProducts");
+  if (d){ d.classList.add("dd-suppress"); d.classList.remove("open"); }
+  document.getElementById("ddBtn").setAttribute("aria-expanded","false");
 });
 var searchOpen=false;
 document.getElementById("searchBtn").addEventListener("click", function(){
