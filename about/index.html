@@ -119,6 +119,33 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
 .f-bottom{border-top:1px solid #2c2c2f;padding-top:18px;margin-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#a49d8d}
 .wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px), 0px));z-index:80;background:var(--wa);color:#fff;text-decoration:none;border-radius:999px;padding:13px 20px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:13.5px;font-weight:600;box-shadow:0 14px 30px rgba(10,6,0,.3)}
 @media(max-width:560px){.cta{padding:24px 20px}}
+
+  /* newsletter + payment badges — footer */
+  .f-newsletter{border-top:1px solid #2c2c2f;margin-top:26px;padding-top:26px;display:grid;gap:18px}
+  @media(min-width:900px){.f-newsletter{grid-template-columns:1fr 1.15fr;gap:28px;align-items:start}}
+  .f-newsletter h4{font-family:var(--disp);text-transform:uppercase;letter-spacing:.16em;font-size:14px;margin:0 0 10px;color:#fff}
+  .f-newsletter p{color:#c9c3b0;line-height:1.65;font-size:14.5px;margin:0}
+  .newsletter-form{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+  .newsletter-form .nl-email{flex:1 1 220px;min-width:0;padding:13px 16px;border-radius:999px;border:1px solid #2c2c2f;background:#151517;color:#fff;font:inherit;font-size:14.5px;min-height:48px;outline:none}
+  .newsletter-form .nl-email:focus{border-color:var(--red,#e01a22)}
+  .newsletter-form .nl-email::placeholder{color:#a49d8d}
+  .nl-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:var(--red,#e01a22);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:13.5px;font-weight:600;min-height:48px;cursor:pointer}
+  .nl-btn:hover{background:var(--red-d,#b30f16)}
+  .nl-hp{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;pointer-events:none!important}
+  .nl-msg,.nl-err{flex-basis:100%;width:100%;font-size:13.5px;line-height:1.5;margin:2px 0 0;display:none}
+  .nl-msg{color:#7ee2a0}
+  .nl-err{color:#ff8a8f}
+  .f-pay-row{border-top:1px solid #2c2c2f;margin-top:22px;padding-top:18px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:space-between}
+  .f-trust{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#fff;font-weight:600}
+  .f-trust svg{width:16px;height:16px;fill:#25d366;flex-shrink:0}
+  .f-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pay-badge{background:#fff;color:#111827;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:800;letter-spacing:.05em;line-height:1;display:inline-flex;align-items:center;min-height:28px;white-space:nowrap}
+  .pay-badge.pay-visa{color:#1a1f71;font-style:italic;letter-spacing:.12em}
+  .pay-badge.pay-amex{background:#2e77bc;color:#fff}
+  .pay-badge.pay-paypal{color:#003087}
+  .pay-badge.pay-paypal i{color:#0079c1;font-style:normal}
+  .pay-badge.pay-apple{background:#000;color:#fff;border:1px solid #333}
+  @media(max-width:560px){.newsletter-form{flex-direction:column}.newsletter-form .nl-email,.newsletter-form .nl-btn{width:100%}.f-pay-row{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -200,10 +227,59 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
   <div class="wrap">
     <p><strong style="color:#fff;font-family:var(--disp);letter-spacing:.06em">IRTAZA SPORTS</strong> — Custom teamwear manufacturer &amp; exporter from Sialkot, Pakistan. Jodhay Wali, Kalan, Zafarwal Road, Sialkot.</p>
     <p><a href="../">Homepage</a> · <a href="../about/">About</a> · <a href="../faq/">FAQ</a> · <a href="../contact/">Contact</a> · <a href="https://wa.me/923291633435" target="_blank" rel="noopener">WhatsApp: +92 329 1633435</a> · <a href="mailto:irtazasport@gmail.com">irtazasport@gmail.com</a> · <a href="https://www.instagram.com/irtazasport" target="_blank" rel="noopener">Instagram: @irtazasport</a> · <a href="https://vm.tiktok.com/ZS9aLk9U2feFc-km9eK/" target="_blank" rel="noopener">TikTok: @irtazasport</a> · <a href="https://www.facebook.com/profile.php?id=61578932411960" target="_blank" rel="noopener">Facebook: Irtaza Sports</a></p>
+        <div class="f-newsletter">
+      <div>
+        <h4>Newsletter</h4>
+        <p>New designs, fabric updates and factory offers for teams and retailers — occasional updates, no spam. Subscribe via WhatsApp in one tap.</p>
+      </div>
+      <form class="newsletter-form" data-newsletter novalidate>
+        <label class="sr-only" for="nlEmail">Email address</label>
+        <input class="nl-email" id="nlEmail" type="email" name="email" placeholder="Your email address" autocomplete="email" required />
+        <input class="nl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="nl-btn" type="submit">Subscribe</button>
+        <p class="nl-msg" role="status" aria-live="polite"></p>
+        <p class="nl-err" role="alert" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="f-pay-row">
+      <span class="f-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.7 3.6 5v6.1c0 5.2 3.6 10.1 8.4 11.2 4.8-1.1 8.4-6 8.4-11.2V5L12 1.7zm-1.2 14.6-3.2-3.2 1.4-1.4 1.8 1.8 4.2-4.2 1.4 1.4-5.6 5.6z"/></svg>Secure Ordering — via WhatsApp</span>
+      <div class="f-badges" aria-label="Payment methods">
+        <span class="pay-badge pay-visa">VISA</span>
+        <span class="pay-badge">Mastercard</span>
+        <span class="pay-badge pay-amex">AMEX</span>
+        <span class="pay-badge pay-paypal">Pay<i>Pal</i></span>
+        <span class="pay-badge pay-apple">Apple Pay</span>
+      </div>
+    </div>
     <div class="f-bottom"><span>© 2026 Irtaza Sports — Sialkot, Pakistan.</span><span><a href="../">Back to homepage</a></span></div>
   </div>
 </footer>
 </div>
 <a class="wa-float" href="https://wa.me/923291633435?text=Hi%20Irtaza%20Sports%2C%20I%27m%20interested%20in%20custom%20teamwear.%20Please%20share%20details." target="_blank" rel="noopener">WhatsApp Us</a>
+<script>
+(function(){
+  var forms=document.querySelectorAll("form[data-newsletter]");
+  if(!forms.length) return;
+  forms.forEach(function(form){
+    var loadTime=Date.now();
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var emailEl=form.querySelector(".nl-email");
+      var hp=form.querySelector(".nl-hp");
+      var msg=form.querySelector(".nl-msg");
+      var err=form.querySelector(".nl-err");
+      function showErr(t){ if(err){err.textContent=t;err.style.display="block";} if(msg){msg.style.display="none";msg.textContent="";} }
+      function showMsg(t){ if(msg){msg.textContent=t;msg.style.display="block";} if(err){err.style.display="none";err.textContent="";} }
+      if(hp && hp.value){ return; }
+      if(Date.now()-loadTime<3000){ showErr("Please wait a moment and try again."); return; }
+      var email=(emailEl?emailEl.value:"").trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ showErr("Please enter a valid email address."); if(emailEl) emailEl.focus(); return; }
+      var text="Hi Irtaza Sports, I'd like to subscribe to your newsletter.\nMy email: "+email;
+      window.open("https://wa.me/923291633435?text="+encodeURIComponent(text),"_blank");
+      showMsg("Almost done \u2014 send the WhatsApp message to confirm your subscription");
+    });
+  });
+})();
+</script>
 </body>
 </html>
