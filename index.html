@@ -1072,7 +1072,43 @@
   #view-contact .ccard-wa .kick{color:#ff5a52}
   #view-contact .ccard-wa p{color:#cfcab8}
   #view-contact .ccard-wa a.act{color:#fff}
-  @media(max-width:560px){.page-band{border-radius:var(--r-2xl)}.page-cta{padding:24px 20px}}
+  /* legal pages — privacy & terms: document layout with a sticky
+     contents rail, numbered sections and a contact strip */
+  .legal-hero{margin-top:28px}
+  .legal-hero h2{font-size:clamp(38px,5.4vw,62px);margin:14px 0 0}
+  .legal-hero .kick{color:var(--red)}
+  .legal-hero .lead{font-size:16.5px;line-height:1.65;color:var(--text-soft);margin:18px 0 0;max-width:720px}
+  .legal-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .legal-meta span{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;font-size:13.5px;color:var(--text-soft)}
+  .legal-meta b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;color:var(--text);white-space:nowrap}
+  .legal-layout{display:grid;gap:32px;margin-top:40px;align-items:start}
+  @media(min-width:1024px){.legal-layout{grid-template-columns:276px minmax(0,1fr);gap:48px}}
+  .legal-toc{background:var(--ink);color:#fff;border-radius:var(--r-2xl);padding:26px 24px}
+  @media(min-width:1024px){.legal-toc{position:sticky;top:96px}}
+  .legal-toc h3{font-size:19px;color:#fff;margin:0 0 6px}
+  .legal-toc p.toc-sub{color:#a49d8d;font-size:13px;line-height:1.55;margin:0 0 8px}
+  .legal-toc button{display:flex;gap:11px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #2c2c2f;color:#cfcab8;padding:11px 2px;font:inherit;font-size:14.5px;cursor:pointer;min-height:44px}
+  .legal-toc button:last-of-type{border-bottom:0}
+  .legal-toc button:hover{color:#fff}
+  .legal-toc button i{font-family:var(--disp);font-style:normal;color:#ff5a52;font-size:12.5px;flex-shrink:0}
+  .legal-toc .toc-note{border-top:1px solid #2c2c2f;margin-top:14px;padding-top:14px;color:#a49d8d;font-size:13px;line-height:1.6}
+  .legal-toc .toc-note a{color:#fff}
+  .legal-doc{max-width:780px;min-width:0}
+  .legal-doc section{padding:26px 0;border-top:1px solid var(--line);scroll-margin-top:104px}
+  .legal-doc section:first-child{padding-top:4px;border-top:0}
+  .legal-doc h3{display:flex;gap:13px;align-items:baseline;font-size:22px;margin:0 0 12px}
+  .legal-doc h3 .n{color:var(--red);font-size:15px;flex-shrink:0}
+  .legal-doc p{color:var(--text-soft);line-height:1.75;font-size:15.5px;margin:0 0 12px}
+  .legal-doc p:last-child{margin-bottom:0}
+  .legal-doc ul{margin:0 0 12px;padding-left:20px;color:var(--text-soft);line-height:1.75;font-size:15.5px}
+  .legal-doc li{margin-bottom:6px}
+  .legal-doc a{color:var(--red-d)}
+  .legal-doc strong{color:var(--text)}
+  .legal-cta{background:var(--ink);color:#fff;border-radius:var(--r-2xl);padding:30px 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-top:44px}
+  .legal-cta h3{font-size:25px;color:#fff;margin:0}
+  .legal-cta p{color:#cfcab8;margin:8px 0 0;line-height:1.6;font-size:15px;max-width:520px}
+  .legal-cta .acts{display:flex;gap:10px;flex-wrap:wrap}
+  @media(max-width:560px){.page-band{border-radius:var(--r-2xl)}.page-cta{padding:24px 20px}.legal-cta{padding:24px 20px}.legal-doc h3{font-size:20px}}
 </style>
 </head>
 <body>
@@ -1823,6 +1859,193 @@
     </section>
   </div>
 </div>
+<!-- ================= PRIVACY POLICY ================= -->
+<div class="view" id="view-privacy">
+  <div class="wrap">
+    <nav class="page-crumb" aria-label="Breadcrumb"><a href="#home" data-nav="home">Home</a> / <span aria-current="page">Privacy Policy</span></nav>
+    <div class="legal-hero reveal">
+      <div class="kick">Legal · Privacy Policy</div>
+      <h2>Privacy Policy</h2>
+      <p class="lead">How Irtaza Sports collects, uses and protects the details you share when you ask for a quote, design a kit or place a custom order with our factory in Sialkot.</p>
+      <div class="legal-meta">
+        <span><b>Last updated</b> 15 December 2026</span>
+        <span><b>Applies to</b> This website, our forms &amp; WhatsApp enquiries</span>
+      </div>
+    </div>
+    <div class="legal-layout">
+      <aside class="legal-toc reveal">
+        <h3>On this page</h3>
+        <p class="toc-sub">Nine short sections — tap one to jump straight to it.</p>
+        <button type="button" data-scrollto="privacy-s1"><i>01</i>Who we are</button>
+        <button type="button" data-scrollto="privacy-s2"><i>02</i>What we collect</button>
+        <button type="button" data-scrollto="privacy-s3"><i>03</i>How we use it</button>
+        <button type="button" data-scrollto="privacy-s4"><i>04</i>Cookies &amp; analytics</button>
+        <button type="button" data-scrollto="privacy-s5"><i>05</i>Who we share it with</button>
+        <button type="button" data-scrollto="privacy-s6"><i>06</i>How long we keep it</button>
+        <button type="button" data-scrollto="privacy-s7"><i>07</i>Keeping it safe</button>
+        <button type="button" data-scrollto="privacy-s8"><i>08</i>Your choices</button>
+        <button type="button" data-scrollto="privacy-s9"><i>09</i>Changes &amp; contact</button>
+        <p class="toc-note">Ordering from us? The <a href="#terms" data-nav="terms">Terms &amp; Conditions</a> explain quotes, design approval, production and shipping.</p>
+      </aside>
+      <div class="legal-doc reveal">
+        <section id="privacy-s1">
+          <h3><span class="n">01</span>Who we are</h3>
+          <p>Irtaza Sports is a manufacturer and exporter of custom teamwear based at <strong>Jodhay Wali, Kalan, Zafarwal Road, Sialkot, Pakistan</strong>. This policy covers the information you share with us through this website and our official channels — email <a href="mailto:irtazasport@gmail.com">irtazasport@gmail.com</a> and WhatsApp <a href="https://wa.me/923291633435" target="_blank" rel="noopener">+92 329 1633435</a>.</p>
+        </section>
+        <section id="privacy-s2">
+          <h3><span class="n">02</span>What we collect</h3>
+          <p>We only receive what you choose to send us. When you request a quote, use the kit customizer, send the contact or newsletter form, or message us on WhatsApp, Messenger, Instagram or TikTok, that can include:</p>
+          <ul>
+            <li>Your name, and your team, club, school or company name</li>
+            <li>Your phone / WhatsApp number and email address</li>
+            <li>The category, quantities, sizes and delivery address relevant to an enquiry or order</li>
+            <li>Design files, logos, crests, reference photos or tech packs you send for a mockup</li>
+          </ul>
+          <p>We never ask for payment card details — this website does not take payments online (see the <a href="#terms" data-nav="terms">Terms &amp; Conditions</a>).</p>
+        </section>
+        <section id="privacy-s3">
+          <h3><span class="n">03</span>How we use it</h3>
+          <p>Your details are used to reply to your enquiry, prepare your free digital mockup and written factory quotation, produce and pack your order, arrange its delivery, and keep you updated about that order. If you subscribe to the newsletter, the email address you provide is used only for the updates you asked for. <strong>We never sell, rent or trade your personal details to anyone.</strong></p>
+        </section>
+        <section id="privacy-s4">
+          <h3><span class="n">04</span>Cookies &amp; analytics</h3>
+          <p>This website is a static catalogue and <strong>does not currently use analytics or advertising cookies</strong> — no analytics service is installed yet, and browsing the catalogue does not build a marketing profile of you. If we add an analytics tool in the future, this policy will be updated before it is switched on. Anything you send through WhatsApp, Facebook, Instagram or TikTok is also covered by those platforms' own privacy policies.</p>
+        </section>
+        <section id="privacy-s5">
+          <h3><span class="n">05</span>Who we share it with</h3>
+          <p>Only where an order genuinely needs it: courier and cargo partners receive the name, address and phone number required to deliver your parcel, and your design files are used by our own production team in Sialkot to make your order. We may also disclose information if the law requires it. Nothing else is shared.</p>
+        </section>
+        <section id="privacy-s6">
+          <h3><span class="n">06</span>How long we keep it</h3>
+          <p>Enquiry and order details are kept while we are working with you and for a reasonable period afterwards, so repeat orders, size records and design files are easy to pick up again. Newsletter details are kept until you ask us to stop.</p>
+        </section>
+        <section id="privacy-s7">
+          <h3><span class="n">07</span>Keeping it safe</h3>
+          <p>We take reasonable care with the details you send — access is limited to the people handling your enquiry or order. No method of sending information over the internet is completely secure, so please only share what your enquiry or order needs.</p>
+        </section>
+        <section id="privacy-s8">
+          <h3><span class="n">08</span>Your choices</h3>
+          <p>You can ask us at any time what details we hold about you, ask for them to be corrected, or ask for them to be deleted — and you can opt out of newsletter updates with a single message. Contact us on <a href="mailto:irtazasport@gmail.com">irtazasport@gmail.com</a> or WhatsApp <a href="https://wa.me/923291633435" target="_blank" rel="noopener">+92 329 1633435</a> and we will action your request as quickly as we reasonably can.</p>
+        </section>
+        <section id="privacy-s9">
+          <h3><span class="n">09</span>Changes &amp; contact</h3>
+          <p>If this policy changes, the updated version will be posted on this page with a new "last updated" date. Questions about privacy: <strong>Irtaza Sports, Jodhay Wali, Kalan, Zafarwal Road, Sialkot, Pakistan</strong> · <a href="mailto:irtazasport@gmail.com">irtazasport@gmail.com</a> · <a href="https://wa.me/923291633435" target="_blank" rel="noopener">+92 329 1633435</a>.</p>
+        </section>
+      </div>
+    </div>
+    <div class="legal-cta reveal">
+      <div>
+        <h3>Questions about your data?</h3>
+        <p>Message the factory directly — the same team that handles your order handles privacy requests.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-wa" href="https://wa.me/923291633435?text=Hi%20Irtaza%20Sports%2C%20I%20have%20a%20question%20about%20my%20data%20and%20your%20privacy%20policy." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        <a class="btn btn-line" href="#terms" data-nav="terms">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TERMS & CONDITIONS ================= -->
+<div class="view" id="view-terms">
+  <div class="wrap">
+    <nav class="page-crumb" aria-label="Breadcrumb"><a href="#home" data-nav="home">Home</a> / <span aria-current="page">Terms &amp; Conditions</span></nav>
+    <div class="legal-hero reveal">
+      <div class="kick">Legal · Terms &amp; Conditions</div>
+      <h2>Terms &amp; Conditions</h2>
+      <p class="lead">The general terms that apply when you order custom teamwear from Irtaza Sports — written quotations, design approval, minimums, production, payment, shipping and what happens if something goes wrong.</p>
+      <div class="legal-meta">
+        <span><b>Last updated</b> 15 December 2026</span>
+        <span><b>Applies to</b> All custom orders placed with Irtaza Sports</span>
+      </div>
+    </div>
+    <div class="legal-layout">
+      <aside class="legal-toc reveal">
+        <h3>On this page</h3>
+        <p class="toc-sub">Thirteen short sections — tap one to jump straight to it.</p>
+        <button type="button" data-scrollto="terms-s1"><i>01</i>Who we are</button>
+        <button type="button" data-scrollto="terms-s2"><i>02</i>Quotations</button>
+        <button type="button" data-scrollto="terms-s3"><i>03</i>Placing an order</button>
+        <button type="button" data-scrollto="terms-s4"><i>04</i>Design approval &amp; artwork</button>
+        <button type="button" data-scrollto="terms-s5"><i>05</i>Minimum orders</button>
+        <button type="button" data-scrollto="terms-s6"><i>06</i>Samples &amp; production times</button>
+        <button type="button" data-scrollto="terms-s7"><i>07</i>Payment</button>
+        <button type="button" data-scrollto="terms-s8"><i>08</i>Shipping &amp; delivery</button>
+        <button type="button" data-scrollto="terms-s9"><i>09</i>Defects, returns &amp; refunds</button>
+        <button type="button" data-scrollto="terms-s10"><i>10</i>Intellectual property</button>
+        <button type="button" data-scrollto="terms-s11"><i>11</i>Website content</button>
+        <button type="button" data-scrollto="terms-s12"><i>12</i>Liability</button>
+        <button type="button" data-scrollto="terms-s13"><i>13</i>Changes, law &amp; contact</button>
+        <p class="toc-note">How we handle your details is covered in the <a href="#privacy" data-nav="privacy">Privacy Policy</a>.</p>
+      </aside>
+      <div class="legal-doc reveal">
+        <section id="terms-s1">
+          <h3><span class="n">01</span>Who we are</h3>
+          <p>Irtaza Sports is a manufacturer and exporter of custom teamwear based at <strong>Jodhay Wali, Kalan, Zafarwal Road, Sialkot, Pakistan</strong>. This website is our catalogue and enquiry channel — <strong>it is not an online shop</strong>. There are no prices, no cart and no checkout on this site, and this website does not process payments.</p>
+        </section>
+        <section id="terms-s2">
+          <h3><span class="n">02</span>Quotations</h3>
+          <p>Every price is given as a <strong>written factory quotation</strong> for your specific design, quantities and sizes. The price, specification and lead time stated in your written quotation (sent by email or WhatsApp) are the terms that apply to your order. The designs shown on this website are examples of what we make — they are not set products offered at set prices.</p>
+        </section>
+        <section id="terms-s3">
+          <h3><span class="n">03</span>Placing an order</h3>
+          <p>An order starts when you accept a written quotation and approve the design — the free digital mockup, or a physical sample if you request one. <strong>Production begins only after your approval.</strong> Approval given on WhatsApp or by email counts as written approval, so please keep the message thread — it forms part of the order record.</p>
+        </section>
+        <section id="terms-s4">
+          <h3><span class="n">04</span>Design approval &amp; your artwork</h3>
+          <p>Please check the approved artwork carefully before production — spelling, player names, numbers, colours and placements. We manufacture to the design you approved. When you send us logos, crests, names or artwork, you confirm that you own them or have permission to use them; responsibility for third-party rights in artwork you supply rests with the person who supplied it.</p>
+        </section>
+        <section id="terms-s5">
+          <h3><span class="n">05</span>Minimum orders</h3>
+          <p>General starting points: most teamwear from <strong>10 pieces per design</strong>; caps from 24 pieces, gloves from 20 pairs, backpacks from 25 pieces, windbreaker sets from 15 sets, socks from 25 pairs and duffle bags from 25 pieces. Mixed sizes within one design count toward the same minimum. Your written quotation confirms the minimum for your exact order.</p>
+        </section>
+        <section id="terms-s6">
+          <h3><span class="n">06</span>Samples &amp; production times</h3>
+          <p>A physical sample is available before bulk production and typically takes <strong>5–7 days</strong>. Bulk production typically takes <strong>15–25 business days after design approval</strong>, depending on the category and quantity. These are good-faith estimates — your quotation confirms the lead time for your order, and if anything changes we will tell you as early as we can.</p>
+        </section>
+        <section id="terms-s7">
+          <h3><span class="n">07</span>Payment</h3>
+          <p>Payment is arranged <strong>directly between you and the factory</strong>, on the method and schedule stated in your written quotation or invoice. This website never asks for, collects or processes card details or online payments. For your protection, only pay an account that Irtaza Sports has confirmed in writing from our official email (<a href="mailto:irtazasport@gmail.com">irtazasport@gmail.com</a>) or our official WhatsApp number (<a href="https://wa.me/923291633435" target="_blank" rel="noopener">+92 329 1633435</a>).</p>
+        </section>
+        <section id="terms-s8">
+          <h3><span class="n">08</span>Shipping &amp; delivery</h3>
+          <p>Orders ship worldwide from Sialkot by air courier or cargo, packed and labelled as agreed — per team or per player. Delivery times after dispatch depend on the carrier and destination and are estimates, not guarantees. Unless your quotation states otherwise, customs duties and import taxes charged in your country are payable by you.</p>
+        </section>
+        <section id="terms-s9">
+          <h3><span class="n">09</span>Defects, returns &amp; refunds</h3>
+          <p>Every order is made to your approved design, so custom goods cannot be returned or refunded simply for a change of mind, or because a size differs from the approved size chart. If something arrives <strong>defective, or materially different from the design you approved</strong>, contact us promptly with photos of the issue and we will put it right — by repairing the pieces, remaking the affected pieces, or refunding the affected pieces, depending on what went wrong. Nothing in these terms removes any rights you have under applicable law.</p>
+        </section>
+        <section id="terms-s10">
+          <h3><span class="n">10</span>Intellectual property</h3>
+          <p>The Irtaza Sports name, logo, product photographs and catalogue designs on this website belong to Irtaza Sports and may not be copied for resale or impersonation. Your club's logos and artwork remain yours — we use them only to produce your order. We may photograph finished garments for our catalogue and social channels, showing the garment design only; if you would rather we did not, tell us in writing before production begins.</p>
+        </section>
+        <section id="terms-s11">
+          <h3><span class="n">11</span>Website content</h3>
+          <p>We work to keep specifications on this website accurate. Product photographs are design references, and colours can look slightly different on screen than on fabric. For any order, the written quotation and your approved mockup are the controlling specification.</p>
+        </section>
+        <section id="terms-s12">
+          <h3><span class="n">12</span>Liability</h3>
+          <p>To the extent permitted by law, our liability for an order is limited to the value of the affected goods in that order. We are not responsible for losses caused by carrier delays, customs processes or other events outside our reasonable control.</p>
+        </section>
+        <section id="terms-s13">
+          <h3><span class="n">13</span>Changes, law &amp; contact</h3>
+          <p>These terms may be updated from time to time; the version on this page applies to new orders. They are governed by the laws of Pakistan, and we will always try to resolve any disagreement by discussion first. Questions: <strong>Irtaza Sports, Jodhay Wali, Kalan, Zafarwal Road, Sialkot, Pakistan</strong> · <a href="mailto:irtazasport@gmail.com">irtazasport@gmail.com</a> · <a href="https://wa.me/923291633435" target="_blank" rel="noopener">+92 329 1633435</a>.</p>
+        </section>
+      </div>
+    </div>
+    <div class="legal-cta reveal">
+      <div>
+        <h3>Ready to order, or a term to clarify?</h3>
+        <p>Send your design or question on WhatsApp — you get a free mockup and a written quotation, with no obligation.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-red" href="#quote" data-nav="quote">Request a Quote</a>
+        <a class="btn btn-line" href="#privacy" data-nav="privacy">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <noscript>
   <nav aria-label="Irtaza Sports catalogue" style="padding:32px 20px;max-width:1100px;margin:0 auto">
     <h2 style="font-family:var(--disp);text-transform:uppercase">Irtaza Sports — Custom Teamwear Catalogue</h2>
@@ -1849,6 +2072,8 @@
       <li><a href="contact/">Contact Irtaza Sports</a></li>
       <li><a href="faq/">FAQ — Ordering Custom Teamwear</a></li>
       <li><a href="guides/">Buyer's Guides</a></li>
+      <li><a href="privacy/">Privacy Policy</a></li>
+      <li><a href="terms/">Terms &amp; Conditions</a></li>
     </ul>
   </nav>
 </noscript>
@@ -1872,6 +2097,8 @@
         <a href="#guides" data-nav="guides">Guides</a>
         <a href="#about" data-nav="about">About Us</a>
         <a href="#contact" data-nav="contact">Contact Us</a>
+        <a href="#privacy" data-nav="privacy">Privacy Policy</a>
+        <a href="#terms" data-nav="terms">Terms &amp; Conditions</a>
       </div>
       <div><h4>Get in Touch</h4>
         <p>Jodhay Wali, Kalan, Zafarwal Road,<br />Sialkot, Pakistan</p>
@@ -2232,9 +2459,9 @@ document.addEventListener("click", function(e){
 /* ---------- router ---------- */
 var currentCat="basketball", currentSku=null;
 var HOME_TITLE=document.title;
-var PAGE_TITLES={faq:"FAQ — Ordering Custom Teamwear | Irtaza Sports",guides:"Buyer's Guides — How to Buy Custom Teamwear | Irtaza Sports",about:"About Irtaza Sports — Custom Sportswear Manufacturer in Sialkot",contact:"Contact Irtaza Sports — Request a Quote | Sialkot",customize:"Kit Customizer — Design Your Own Uniform | Irtaza Sports",quote:"Request a Quote — Custom Teamwear | Irtaza Sports"};
+var PAGE_TITLES={faq:"FAQ — Ordering Custom Teamwear | Irtaza Sports",guides:"Buyer's Guides — How to Buy Custom Teamwear | Irtaza Sports",about:"About Irtaza Sports — Custom Sportswear Manufacturer in Sialkot",contact:"Contact Irtaza Sports — Request a Quote | Sialkot",customize:"Kit Customizer — Design Your Own Uniform | Irtaza Sports",quote:"Request a Quote — Custom Teamwear | Irtaza Sports",privacy:"Privacy Policy | Irtaza Sports — Custom Teamwear, Sialkot",terms:"Terms & Conditions | Irtaza Sports — Custom Teamwear, Sialkot"};
 var HOME_DESC=(document.querySelector('meta[name="description"]')||{}).content||"";
-var PAGE_DESCS={faq:"Answers on minimum orders, free mockups, samples, production times, logo methods and worldwide shipping for custom teamwear from Irtaza Sports, Sialkot.",guides:"Six buyer's guides from Irtaza Sports — sizing, fabrics, logo methods, minimum orders and how to order custom teamwear with a free mockup in 24 hours.",about:"Irtaza Sports is a manufacturer & exporter of custom teamwear in Sialkot, Pakistan — 17 categories, 102 designs, free mockup in 24 hours, shipped worldwide.",contact:"Contact Irtaza Sports in Sialkot for a factory quote on custom teamwear — WhatsApp, email or the quote form. Free mockup within 24 hours.",customize:"Design your own kit in the Irtaza Sports customizer — pick your colours, add a name and number, preview the jersey, then send it for a free factory quote.",quote:"Request a factory quotation from Irtaza Sports — tell us the category, quantity and design, and receive a written quote plus a free mockup within 24 hours."};
+var PAGE_DESCS={faq:"Answers on minimum orders, free mockups, samples, production times, logo methods and worldwide shipping for custom teamwear from Irtaza Sports, Sialkot.",guides:"Six buyer's guides from Irtaza Sports — sizing, fabrics, logo methods, minimum orders and how to order custom teamwear with a free mockup in 24 hours.",about:"Irtaza Sports is a manufacturer & exporter of custom teamwear in Sialkot, Pakistan — 17 categories, 102 designs, free mockup in 24 hours, shipped worldwide.",contact:"Contact Irtaza Sports in Sialkot for a factory quote on custom teamwear — WhatsApp, email or the quote form. Free mockup within 24 hours.",customize:"Design your own kit in the Irtaza Sports customizer — pick your colours, add a name and number, preview the jersey, then send it for a free factory quote.",quote:"Request a factory quotation from Irtaza Sports — tell us the category, quantity and design, and receive a written quote plus a free mockup within 24 hours.",privacy:"How Irtaza Sports, Sialkot collects, uses and protects the details you share through quote forms, the kit customizer and WhatsApp enquiries — no analytics cookies, no data selling.",terms:"The general terms for ordering custom teamwear from Irtaza Sports, Sialkot — written quotations, design approval, minimum orders, production, payment, worldwide shipping and custom-goods refunds."};
 function setMetaDesc(txt){
   var m=document.querySelector('meta[name="description"]'); if(m&&txt) m.setAttribute("content",txt);
   var og=document.querySelector('meta[property="og:description"]'); if(og&&txt) og.setAttribute("content",txt);
@@ -2245,7 +2472,7 @@ function setMetaDesc(txt){
 function showView(name){
   document.title = PAGE_TITLES[name] || HOME_TITLE;
   setMetaDesc(PAGE_DESCS[name] || HOME_DESC);
-  ["home","shop","product","customize","quote","faq","guides","about","contact"].forEach(function(v){
+  ["home","shop","product","customize","quote","faq","guides","about","contact","privacy","terms"].forEach(function(v){
     document.getElementById("view-"+v).classList.toggle("active", v===name);
   });
   document.getElementById("mobileMenu").classList.remove("open");
@@ -2351,6 +2578,8 @@ function route(){
   else if (parts[0]==="guides") showView("guides");
   else if (parts[0]==="about") showView("about");
   else if (parts[0]==="contact") showView("contact");
+  else if (parts[0]==="privacy") showView("privacy");
+  else if (parts[0]==="terms") showView("terms");
   else showView("home");
 }
 window.addEventListener("hashchange", route);
@@ -2359,7 +2588,7 @@ document.addEventListener("click", function(e){
   var nav=a.dataset.nav;
   if (nav==="shop" && a.dataset.cat){ e.preventDefault(); openCategory(a.dataset.cat); }
   else if (nav==="product" && a.dataset.sku){ e.preventDefault(); openProduct(a.dataset.sku); }
-  else if (nav==="home"||nav==="customize"||nav==="quote"||nav==="about"||nav==="contact"||nav==="faq"||nav==="guides"){ e.preventDefault(); if(location.hash==="#"+nav) route(); else location.hash="#"+nav; }
+  else if (nav==="home"||nav==="customize"||nav==="quote"||nav==="about"||nav==="contact"||nav==="faq"||nav==="guides"||nav==="privacy"||nav==="terms"){ e.preventDefault(); if(location.hash==="#"+nav) route(); else location.hash="#"+nav; }
 });
 
 /* header controls */
