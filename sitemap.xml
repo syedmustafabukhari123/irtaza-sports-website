@@ -169,4 +169,15 @@
     <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/sweatshirts-5.webp</image:loc><image:title>Classic Fleece Crewneck Sweatshirt (IS-SWT-05) — Irtaza Sports Sweatshirts</image:title></image:image>
     <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/sweatshirts-6.webp</image:loc><image:title>Championship Crewneck Sweatshirt (IS-SWT-06) — Irtaza Sports Sweatshirts</image:title></image:image>
   </url>
+  <url>
+    <loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/category/backpacks/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/backpacks-1.webp</image:loc><image:title>Varsity Stripe Backpack (IS-BPK-01) — Irtaza Sports Backpacks</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/backpacks-2.webp</image:loc><image:title>Heritage Stripe Backpack (IS-BPK-02) — Irtaza Sports Backpacks</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/backpacks-3.webp</image:loc><image:title>Collegiate Stripe Backpack (IS-BPK-03) — Irtaza Sports Backpacks</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/backpacks-4.webp</image:loc><image:title>Team Sideline Backpack (IS-BPK-04) — Irtaza Sports Backpacks</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/backpacks-5.webp</image:loc><image:title>Classic Team Backpack (IS-BPK-05) — Irtaza Sports Backpacks</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/backpacks-6.webp</image:loc><image:title>Championship Backpack (IS-BPK-06) — Irtaza Sports Backpacks</image:title></image:image>
+  </url>
 </urlset>
