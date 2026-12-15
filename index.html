@@ -1078,7 +1078,7 @@
 <body>
 <div class="preloader" id="preloader" role="status" aria-label="Loading Irtaza Sports">
   <div class="pre-inner">
-    <div class="pre-logo"><img src="assets/logo.png" alt="" /></div>
+    <div class="pre-logo"><img src="assets/logo.png" alt="" aria-hidden="true" /></div>
     <div class="pre-name">IRTAZA <span>SPORTS</span></div>
     <div class="pre-tag">Custom Teamwear · Sialkot</div>
     <div class="pre-bar"><span class="pre-fill" id="preFill"></span></div>
@@ -1306,7 +1306,7 @@
       <a href="#shop/basketball" data-nav="shop" data-cat="basketball" id="pdBack" style="font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:13.5px;text-decoration:none;color:var(--red-d);display:inline-flex;align-items:center;min-height:44px">← Back to <span id="pdBackCat">Basketball</span></a>
       <div class="pd-grid" style="margin-top:14px">
         <div>
-          <div class="pd-main"><img id="pdImg" src="assets/basketball-a.webp" alt="" decoding="async" sizes="(max-width: 960px) 94vw, 660px" /></div>
+          <div class="pd-main"><img id="pdImg" src="assets/basketball-a.webp" alt="IS-BSK-01 Pro Sublimation Basketball Uniform — custom basketball uniform by Irtaza Sports" decoding="async" sizes="(max-width: 960px) 94vw, 660px" /></div>
           <div class="fld" style="margin-top:20px;margin-bottom:0"><label>More Designs in This Category</label></div>
           <div class="pd-thumbs" id="pdThumbs"></div>
           <p class="note" style="margin-top:14px">The photos above are the other designs in this category's range — not colourways of this design. Your kit is produced in your exact colours, with your crest, names and numbers.</p>
@@ -1344,7 +1344,7 @@
             <button class="vtab" id="tabSet">Full Set</button>
           </div>
           <div class="frame">
-            <img id="custImg" src="assets/customizer-jersey-md.webp" alt="Blank basketball jersey preview for customisation" decoding="async" />
+            <img id="custImg" src="assets/customizer-jersey-md.webp" alt="Custom basketball uniform by Irtaza Sports — blank jersey preview for customisation" decoding="async" />
             <img class="jlogo" id="custLogo" src="assets/logo.png" alt="Irtaza Sports logo on jersey" loading="lazy" />
             <div class="jtext jteam" id="custTeam">IRTAZA</div>
             <div class="jtext jname" id="custName">PLAYER</div>
@@ -1952,7 +1952,7 @@
 <!-- ============ IRTAZA ASSISTANT — chat panel ============ -->
 <div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="Chat with Irtaza Assistant" aria-hidden="true">
   <div class="chat-head">
-    <span class="hav"><img src="assets/chat-character-face.webp" alt="" /></span>
+    <span class="hav"><img src="assets/chat-character-face.webp" alt="" aria-hidden="true" /></span>
     <span><b>Irtaza Assistant</b><small>Online — replies instantly</small></span>
     <button type="button" class="chat-close" id="chatCloseBtn" aria-label="Close chat">×</button>
   </div>
@@ -2124,7 +2124,7 @@ function findProduct(sku){ var all=allProducts(); for (var i=0;i<all.length;i++)
 /* ---------- rendering helpers ---------- */
 function el(html){ var d=document.createElement("div"); d.innerHTML=html; return d.firstElementChild; }
 function cardHTML(p, badge){
-  return '<div class="pcard"><a class="ph" href="#product/'+p.sku+'" data-nav="product" data-sku="'+p.sku+'"><img loading="lazy" decoding="async" src="'+p.img+'" srcset="'+srcsetOf(p.img)+'" sizes="(max-width: 700px) 46vw, (max-width: 1200px) 31vw, 400px" alt="'+p.name+' by Irtaza Sports — custom '+p.cat.name.toLowerCase()+' with IRTAZA SPORTS branding" />'+(badge?'<span class="badge">'+badge+'</span>':'')+'</a>'
+  return '<div class="pcard"><a class="ph" href="#product/'+p.sku+'" data-nav="product" data-sku="'+p.sku+'"><img loading="lazy" decoding="async" src="'+p.img+'" srcset="'+srcsetOf(p.img)+'" sizes="(max-width: 700px) 46vw, (max-width: 1200px) 31vw, 400px" alt="'+p.sku+' '+p.name+' by Irtaza Sports — custom '+p.cat.name.toLowerCase()+' with IRTAZA SPORTS branding" />'+(badge?'<span class="badge">'+badge+'</span>':'')+'</a>'
     +'<div class="inf"><h3>'+p.name+'</h3><div class="sku">SKU · '+p.sku+'</div><div class="meta">'+p.design+' · MOQ '+p.moq+'</div>'
     +'<a class="go" href="#product/'+p.sku+'" data-nav="product" data-sku="'+p.sku+'">View Specs →</a></div></div>';
 }
@@ -2138,7 +2138,7 @@ function TILE(id){ return "assets/tile-" + id + ".webp"; }
 (function(){
   var g=document.getElementById("catGrid");
   CATS.forEach(function(c,i){
-    var a=el('<a class="cat-tile" href="#shop/'+c.id+'" data-nav="shop" data-cat="'+c.id+'"><span class="ph"><img loading="lazy" decoding="async" src="'+TILE(c.id)+'" srcset="'+srcsetOf(TILE(c.id))+'" sizes="(max-width: 700px) 46vw, (max-width: 1080px) 31vw, 300px" alt="Custom '+c.name.toLowerCase()+' by Irtaza Sports — studio product photo with the Irtaza Sports logo" /></span><span class="lb"><b>'+c.name+'</b></span></a>');
+    var a=el('<a class="cat-tile" href="#shop/'+c.id+'" data-nav="shop" data-cat="'+c.id+'"><span class="ph"><img loading="lazy" decoding="async" src="'+TILE(c.id)+'" srcset="'+srcsetOf(TILE(c.id))+'" sizes="(max-width: 700px) 46vw, (max-width: 1080px) 31vw, 300px" alt="'+(['basketball','baseball','softball','football'].indexOf(c.id)>-1 ? 'Custom '+c.name.toLowerCase()+' uniforms by Irtaza Sports' : 'Custom '+c.name.toLowerCase()+' by Irtaza Sports')+' — studio product photo with the Irtaza Sports logo" /></span><span class="lb"><b>'+c.name+'</b></span></a>');
     /* every tile carries its OWN click handler that opens the category
        immediately — navigation never depends solely on the delegated
        document handler or on a hashchange round-trip, and the tiles
@@ -2158,7 +2158,7 @@ function TILE(id){ return "assets/tile-" + id + ".webp"; }
     [dd, mc, fc].forEach(function(host, hi){
       if (!host) return;
       var link=el(hi===0
-        ? '<a class="mega-item" href="#shop/'+c.id+'" data-nav="shop" data-cat="'+c.id+'" role="menuitem"><span class="mega-thumb"><img loading="lazy" decoding="async" src="'+smOf(TILE(c.id))+'" alt="" /></span><span class="mega-meta"><span class="mega-name">'+c.name+'</span><span class="mega-count">'+c.products.length+' designs</span></span><span class="mega-arrow" aria-hidden="true">→</span></a>'
+        ? '<a class="mega-item" href="#shop/'+c.id+'" data-nav="shop" data-cat="'+c.id+'" role="menuitem"><span class="mega-thumb"><img loading="lazy" decoding="async" src="'+smOf(TILE(c.id))+'" alt="'+(['basketball','baseball','softball','football'].indexOf(c.id)>-1 ? 'Custom '+c.name.toLowerCase()+' uniforms by Irtaza Sports' : 'Custom '+c.name.toLowerCase()+' by Irtaza Sports')+'" /></span><span class="mega-meta"><span class="mega-name">'+c.name+'</span><span class="mega-count">'+c.products.length+' designs</span></span><span class="mega-arrow" aria-hidden="true">→</span></a>'
         : '<a href="#shop/'+c.id+'" data-nav="shop" data-cat="'+c.id+'">'+c.name+'</a>');
       link.addEventListener("click", function(e){
         e.preventDefault();
@@ -2303,7 +2303,7 @@ function goProduct(sku){
   document.getElementById("pdCat").textContent=c.name+" — Custom Range";
   document.getElementById("pdName").textContent=p.name;
   document.getElementById("pdSku").textContent="SKU · "+p.sku;
-  var main=document.getElementById("pdImg"); main.src=p.img; main.srcset=srcsetOf(p.img); main.alt=p.name+" by Irtaza Sports";
+  var main=document.getElementById("pdImg"); main.src=p.img; main.srcset=srcsetOf(p.img); main.alt=p.sku+" "+p.name+" — custom "+c.name.toLowerCase()+" by Irtaza Sports";
   var th=document.getElementById("pdThumbs"); th.innerHTML="";
   /* Design thumbs: a category whose products carry per-SKU images
      (Basketball) shows every product's own design; the other categories
@@ -2313,10 +2313,12 @@ function goProduct(sku){
     ? c.products.map(function(_,j){ return product(c,j).img; })
     : VARIANTS.map(function(v){ return IMG(c.id,v); });
   designImgs.forEach(function(dimg,i){
-    var b=el('<button aria-label="View design '+(i+1)+' in this category"><img loading="lazy" decoding="async" src="'+smOf(dimg)+'" alt="'+c.name+' design '+(i+1)+' in this category" /></button>');
+    var dp=hasOwnImgs ? product(c,i) : null;
+    var dAlt=dp ? (dp.sku+" "+dp.name+" — custom "+c.name.toLowerCase()+" by Irtaza Sports") : ("Custom "+c.name.toLowerCase()+" design "+(i+1)+" by Irtaza Sports");
+    var b=el('<button aria-label="View design '+(i+1)+' in this category"><img loading="lazy" decoding="async" src="'+smOf(dimg)+'" alt="'+dAlt+'" /></button>');
     if (dimg===p.img) b.classList.add("on");
     b.addEventListener("click", function(){
-      main.src=dimg; main.srcset=srcsetOf(dimg);
+      main.src=dimg; main.srcset=srcsetOf(dimg); main.alt=dAlt;
       th.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
       b.classList.add("on");
     });
@@ -2412,7 +2414,7 @@ function runSearch(){
   var hits=allProducts().filter(function(p){ return (p.name+" "+p.sku+" "+p.cat.name).toLowerCase().indexOf(q)>-1; }).slice(0,8);
   if (!hits.length){ box.appendChild(el('<p class="note" style="padding:14px 0">No products match “'+q+'”. Try a category name or SKU.</p>')); return; }
   hits.forEach(function(p){
-    box.appendChild(el('<a href="#product/'+p.sku+'" data-nav="product" data-sku="'+p.sku+'"><img src="'+smOf(p.img)+'" alt="" loading="lazy" decoding="async" /><span><b style="font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em">'+p.name+'</b><br /><small style="color:var(--mut)">'+p.sku+' · '+p.cat.name+'</small></span></a>'));
+    box.appendChild(el('<a href="#product/'+p.sku+'" data-nav="product" data-sku="'+p.sku+'"><img src="'+smOf(p.img)+'" alt="'+p.sku+' '+p.name+' — custom '+p.cat.name.toLowerCase()+' by Irtaza Sports" loading="lazy" decoding="async" /><span><b style="font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em">'+p.name+'</b><br /><small style="color:var(--mut)">'+p.sku+' · '+p.cat.name+'</small></span></a>'));
   });
 }
 document.getElementById("searchInput").addEventListener("input", runSearch);
@@ -2509,7 +2511,7 @@ function refreshCustPreview(){
   var front = cust.view==="front";
   var blankJersey = front && c.id==="basketball";
   img.src = front ? (blankJersey ? "assets/customizer-jersey-md.webp" : mdOf(IMG(c.id, c.img))) : mdOf(IMG(c.id, "a"));
-  img.alt = front ? c.name+" preview for customisation" : c.name+" full set preview";
+  img.alt = front ? "Custom "+c.name.toLowerCase()+" by Irtaza Sports — preview for customisation" : "Custom "+c.name.toLowerCase()+" full set by Irtaza Sports — preview for customisation";
   img.style.filter = cust.color[1];
   ["custTeam","custName","custNum","custLogo"].forEach(function(id){
     document.getElementById(id).style.visibility = blankJersey ? "visible" : "hidden";
