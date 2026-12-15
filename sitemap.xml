@@ -180,4 +180,37 @@
     <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/backpacks-5.webp</image:loc><image:title>Classic Team Backpack (IS-BPK-05) — Irtaza Sports Backpacks</image:title></image:image>
     <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/backpacks-6.webp</image:loc><image:title>Championship Backpack (IS-BPK-06) — Irtaza Sports Backpacks</image:title></image:image>
   </url>
+  <url>
+    <loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/category/windbreaker-sets/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/windbreaker-1.webp</image:loc><image:title>Varsity Stripe Windbreaker Set (IS-WND-01) — Irtaza Sports Windbreaker Sets</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/windbreaker-2.webp</image:loc><image:title>Heritage Stripe Windbreaker Set (IS-WND-02) — Irtaza Sports Windbreaker Sets</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/windbreaker-3.webp</image:loc><image:title>Collegiate Stripe Windbreaker Set (IS-WND-03) — Irtaza Sports Windbreaker Sets</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/windbreaker-4.webp</image:loc><image:title>Team Sideline Windbreaker Set (IS-WND-04) — Irtaza Sports Windbreaker Sets</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/windbreaker-5.webp</image:loc><image:title>Classic Team Windbreaker Set (IS-WND-05) — Irtaza Sports Windbreaker Sets</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/windbreaker-6.webp</image:loc><image:title>Championship Windbreaker Set (IS-WND-06) — Irtaza Sports Windbreaker Sets</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/category/socks/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/socks-1.webp</image:loc><image:title>Varsity Stripe Crew Socks (IS-SOC-01) — Irtaza Sports Socks</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/socks-2.webp</image:loc><image:title>Heritage Stripe Crew Socks (IS-SOC-02) — Irtaza Sports Socks</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/socks-3.webp</image:loc><image:title>Collegiate Stripe Crew Socks (IS-SOC-03) — Irtaza Sports Socks</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/socks-4.webp</image:loc><image:title>Team Sideline Crew Socks (IS-SOC-04) — Irtaza Sports Socks</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/socks-5.webp</image:loc><image:title>Classic Team Crew Socks (IS-SOC-05) — Irtaza Sports Socks</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/socks-6.webp</image:loc><image:title>Championship Crew Socks (IS-SOC-06) — Irtaza Sports Socks</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/category/duffle-bags/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/duffle-1.webp</image:loc><image:title>Varsity Stripe Duffle Bag (IS-DUF-01) — Irtaza Sports Duffle Bags</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/duffle-2.webp</image:loc><image:title>Heritage Stripe Duffle Bag (IS-DUF-02) — Irtaza Sports Duffle Bags</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/duffle-3.webp</image:loc><image:title>Collegiate Stripe Duffle Bag (IS-DUF-03) — Irtaza Sports Duffle Bags</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/duffle-4.webp</image:loc><image:title>Team Sideline Duffle Bag (IS-DUF-04) — Irtaza Sports Duffle Bags</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/duffle-5.webp</image:loc><image:title>Classic Team Duffle Bag (IS-DUF-05) — Irtaza Sports Duffle Bags</image:title></image:image>
+    <image:image><image:loc>https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/duffle-6.webp</image:loc><image:title>Championship Duffle Bag (IS-DUF-06) — Irtaza Sports Duffle Bags</image:title></image:image>
+  </url>
 </urlset>
