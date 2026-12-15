@@ -15,11 +15,11 @@
 <meta property="og:title" content="Buyer's Guides — How to Buy Custom Teamwear | Irtaza Sports" />
 <meta property="og:description" content="Six practical buyer's guides from Irtaza Sports, Sialkot: basketball uniforms, baseball & softball uniforms, American football uniforms, hoodies & tracksuits, a sizing & fabric guide, and how to order custom sportswear — fabrics, sizes, minimums and lead times." />
 <meta property="og:url" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/guides/" />
-<meta property="og:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/basketball-a.webp" />
+<meta property="og:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/guides-shipping.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Buyer's Guides — How to Buy Custom Teamwear | Irtaza Sports" />
 <meta name="twitter:description" content="Six practical buyer's guides from Irtaza Sports, Sialkot: basketball uniforms, baseball & softball uniforms, American football uniforms, hoodies & tracksuits, a sizing & fabric guide, and how to order custom sportswear — fabrics, sizes, minimums and lead times." />
-<meta name="twitter:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/basketball-a.webp" />
+<meta name="twitter:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/guides-shipping.webp" />
 <meta name="geo.region" content="PK-PB" />
 <meta name="geo.placename" content="Sialkot" />
 <link rel="icon" href="../favicon.ico" sizes="any" />
@@ -187,6 +187,31 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
   .msg-dock.open .msg-toggle .tic{transform:rotate(45deg)}
   .wa-float{display:none!important}
   @media(max-width:560px){.msg-dock{right:14px}.msg-toggle{font-size:13px;padding-right:16px}}
+
+  /* header: nav links never wrap mid-word on laptop widths */
+  nav.main a{white-space:nowrap}
+  /* redesigned Guides — light editorial hero + photo strip + alternating guide cards */
+  .page-hero{background:transparent;color:var(--ink);border-radius:0;padding:10px 0 0;margin-top:6px;overflow:visible}
+  .page-hero::before,.page-hero::after{display:none}
+  .page-hero h1{color:var(--ink)}
+  .page-hero .kick{color:var(--red)}
+  .page-hero p.lead{color:#3d3a31;max-width:780px}
+  .guides-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+  .guides-strip figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .guides-strip img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center}
+  .guides-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;background:linear-gradient(transparent,rgba(11,11,12,.8));color:#fff;font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px}
+  @media(max-width:560px){.guides-strip{gap:8px}.guides-strip figcaption{font-size:10.5px;padding:20px 9px 8px;letter-spacing:.07em}}
+  .guide{display:grid;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;padding:0;margin-top:36px;box-shadow:0 10px 26px rgba(20,16,4,.06)}
+  @media(min-width:960px){
+    .guide{grid-template-columns:330px minmax(0,1fr)}
+    .guide.flip{grid-template-columns:minmax(0,1fr) 330px}
+    .guide.flip .guide-media{order:2}
+  }
+  .guide-media{background:#f6f1e5}
+  .guide-media img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:959px){.guide-media img{aspect-ratio:16/9}}
+  .guide-body{padding:clamp(24px,3.4vw,38px)}
+  .guide-body h2,.guide-body p,.guide-body ul,.guide-body .specs,.guide-body ol.steps{max-width:none}
 </style>
 </head>
 <body>
@@ -209,10 +234,15 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / <span aria-current="page">Buyer's Guides</span></nav>
     <div class="page-hero">
-      <div class="kick">Buyer's Guides</div>
+      <div class="kick">Buyer's Guides · From the Factory Floor</div>
       <h1>Buyer's Guides</h1>
       <div class="rule"></div>
       <p class="lead">Ordering custom teamwear from a factory overseas goes smoothly when you know what to decide up front. These six guides cover the fabrics, fits, logo methods, sizes and minimums behind every Irtaza Sports category — and exactly how an order moves from your first message to delivery.</p>
+      <div class="guides-strip">
+        <figure><img src="../assets/basketball-1.webp" srcset="../assets/basketball-1-md.webp 1100w, ../assets/basketball-1.webp 1200w" sizes="(max-width:700px) 33vw, 400px" alt="Irtaza Sports custom basketball uniform — purple and gold jersey and shorts set" loading="lazy" /><figcaption>Uniform Guides</figcaption></figure>
+        <figure><img src="../assets/hoodies-1.webp" srcset="../assets/hoodies-1-md.webp 1100w, ../assets/hoodies-1.webp 1200w" sizes="(max-width:700px) 33vw, 400px" alt="Irtaza Sports custom hoodie with embroidered chest branding" loading="lazy" /><figcaption>Sizing &amp; Fabrics</figcaption></figure>
+        <figure><img src="../assets/guides-shipping.webp" srcset="../assets/guides-shipping-md.webp 1100w, ../assets/guides-shipping.webp 1920w" sizes="(max-width:700px) 33vw, 400px" alt="Folded Irtaza Sports team kits packed into cartons, ready for worldwide dispatch" loading="lazy" /><figcaption>How Ordering Works</figcaption></figure>
+      </div>
     </div>
     <nav class="toc" aria-label="Guides on this page">
       <a href="#basketball-uniforms">Basketball Uniforms</a>
@@ -224,6 +254,8 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
     </nav>
 
     <section class="guide" id="basketball-uniforms">
+      <div class="guide-media"><img src="../assets/basketball-1.webp" srcset="../assets/basketball-1-md.webp 1100w, ../assets/basketball-1.webp 1200w" sizes="(max-width:960px) 100vw, 330px" alt="Irtaza Sports custom basketball uniform set — sublimated jersey and shorts" loading="lazy" /></div>
+      <div class="guide-body">
       <div class="kick">Guide 01 · Basketball</div>
       <h2>How to Buy Custom Basketball Uniforms</h2>
       <p>A basketball uniform order is a jersey-and-shorts set, and the two decisions that matter most are the decoration method and the fabric. At Irtaza Sports every set is cut from lightweight 100% polyester interlock at 220 GSM with breathable mesh side panels, so players stay cool through four quarters of full-court running — and the design is built with full sublimation, which prints your colours, arched team lettering, front and back numbers and player names directly into the fabric. Nothing cracks, peels or fades, wash after wash.</p>
@@ -241,9 +273,12 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
         <div class="spec"><span>Minimum order</span><strong>10 sets</strong></div>
       </div>
       <a class="range-link" href="../category/basketball/">See the basketball range →</a>
+      </div>
     </section>
 
-    <section class="guide" id="baseball-softball-uniforms">
+    <section class="guide flip" id="baseball-softball-uniforms">
+      <div class="guide-media"><img src="../assets/baseball-1.webp" srcset="../assets/baseball-1-md.webp 1100w, ../assets/baseball-1.webp 1200w" sizes="(max-width:960px) 100vw, 330px" alt="Irtaza Sports custom baseball uniform — button-up jersey with tackle-twill script and matching pants" loading="lazy" /></div>
+      <div class="guide-body">
       <div class="kick">Guide 02 · Baseball &amp; Softball</div>
       <h2>Baseball &amp; Softball Uniforms Buyer's Guide</h2>
       <p>Baseball and softball kits look similar from the stands, but they are cut and decorated differently — and ordering them well starts with knowing which details define each game. A baseball uniform is a full button-up jersey with matching double-knit pants. Ours are cut from polyester double-knit at 260 GSM: structured enough to hold the traditional shape, light enough for a double-header. Script team lettering and numbers go on in tackle twill for the authentic stitched look, with embroidery as an option, contrast piping down the placket and pant legs, and sublimation panels where a design calls for printed detail.</p>
@@ -263,9 +298,12 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
       </div>
       <a class="range-link" href="../category/baseball/">See the baseball range →</a>
       <a class="range-link" href="../category/softball/" style="margin-left:22px">See the softball range →</a>
+      </div>
     </section>
 
     <section class="guide" id="american-football-uniforms">
+      <div class="guide-media"><img src="../assets/football-1.webp" srcset="../assets/football-1-md.webp 1100w, ../assets/football-1.webp 1200w" sizes="(max-width:960px) 100vw, 330px" alt="Irtaza Sports custom American football uniform — game jersey and pants" loading="lazy" /></div>
+      <div class="guide-body">
       <div class="kick">Guide 03 · American Football</div>
       <h2>American Football Uniforms Buyer's Guide</h2>
       <p>A football uniform has to survive a season of hits, so the fabric and the lettering do the heavy work. Irtaza Sports jerseys are cut from heavy spandex-tricot mesh at a 300 GSM playing weight, with the stretch and recovery a pro-cut game jersey needs, and pants come with integrated-pad options to match. Numbers and lettering are sewn on in tackle twill — the finish that survives the trenches — over sublimated colour panels in your team's exact colours, with player names across the back.</p>
@@ -283,9 +321,12 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
         <div class="spec"><span>Minimum order</span><strong>10 sets</strong></div>
       </div>
       <a class="range-link" href="../category/american-football/">See the American football range →</a>
+      </div>
     </section>
 
-    <section class="guide" id="hoodies-tracksuits">
+    <section class="guide flip" id="hoodies-tracksuits">
+      <div class="guide-media"><img src="../assets/tracksuits-1.webp" srcset="../assets/tracksuits-1-md.webp 1100w, ../assets/tracksuits-1.webp 1200w" sizes="(max-width:960px) 100vw, 330px" alt="Irtaza Sports custom tracksuit set — zip jacket and tapered pants with embroidered crest" loading="lazy" /></div>
+      <div class="guide-body">
       <div class="kick">Guide 04 · Hoodies &amp; Tracksuits</div>
       <h2>Hoodies &amp; Tracksuits Buyer's Guide</h2>
       <p>The playing kit gets the photos, but hoodies and tracksuits are what your team actually lives in — on the sideline, the team bus and everywhere after. Order them with the same care as the uniform and the whole squad arrives looking like one team. Irtaza Sports hoodies are cut from cotton-poly fleece at 320 GSM with a brushed-soft inside, in pullover, full-zip and panelled colourway styles. Branding is done the traditional way: embroidered chest marks and chenille patches that give the hoodie its varsity character, in your club's colours with your crest.</p>
@@ -305,9 +346,12 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
       </div>
       <a class="range-link" href="../category/hoodies/">See the hoodies range →</a>
       <a class="range-link" href="../category/tracksuits/" style="margin-left:22px">See the tracksuits range →</a>
+      </div>
     </section>
 
     <section class="guide" id="sizing-fabrics">
+      <div class="guide-media"><img src="../assets/customizer-jersey.webp" srcset="../assets/customizer-jersey-md.webp 1100w, ../assets/customizer-jersey.webp 1200w" sizes="(max-width:960px) 100vw, 330px" alt="Irtaza Sports custom jersey laid flat — the base garment for the kit customizer" loading="lazy" /></div>
+      <div class="guide-body">
       <div class="kick">Guide 05 · Sizing &amp; Fabrics</div>
       <h2>Sizing &amp; Fabric Guide</h2>
       <p>Two things decide whether a custom order fits your team and your sport: the size run and the fabric weight. Every Irtaza Sports order allows mixed sizes inside one design, and all sizes count toward the same minimum — so you send one roster list with each player's size, name and number, and the factory cuts the run exactly as listed. If fit is critical, order a single sample piece first: it is produced in about 5–7 days so you can check fit, fabric and print quality on a real body before committing to bulk.</p>
@@ -336,9 +380,12 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
         <div class="spec"><span>Caps</span><strong>Acrylic and cotton twill, structured or unstructured, with mesh-back trucker options and 3D puff or flat embroidery</strong></div>
       </div>
       <a class="range-link" href="../faq/">More answers in the FAQ →</a>
+      </div>
     </section>
 
-    <section class="guide" id="how-to-order">
+    <section class="guide flip" id="how-to-order">
+      <div class="guide-media"><img src="../assets/guides-shipping.webp" srcset="../assets/guides-shipping-md.webp 1100w, ../assets/guides-shipping.webp 1920w" sizes="(max-width:960px) 100vw, 330px" alt="Folded team kits in poly bags being packed into shipping cartons at the Sialkot factory" loading="lazy" /></div>
+      <div class="guide-body">
       <div class="kick">Guide 06 · Ordering</div>
       <h2>How to Order Custom Sportswear</h2>
       <p>Every Irtaza Sports order follows the same path, whether it is ten basketball sets or a full club kit with tracksuits, hoodies and caps. Nothing is produced until you approve it, and prices are quoted per order in writing — because every kit is custom, there are no list prices to guess from.</p>
@@ -357,6 +404,7 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
       </div>
       <p>What to include in your first message: the category, the quantity, your size breakdown, your colours, your crest or logo files if you have them, and the names-and-numbers list for teamwear. That is everything the design desk needs to return your mockup and quotation.</p>
       <a class="range-link" href="../contact/">Start an order on the contact page →</a>
+      </div>
     </section>
 
     <div class="others">

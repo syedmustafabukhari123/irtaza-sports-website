@@ -15,11 +15,11 @@
 <meta property="og:title" content="About Irtaza Sports — Custom Sportswear Manufacturer in Sialkot, Pakistan" />
 <meta property="og:description" content="Irtaza Sports is a manufacturer &amp; exporter of custom teamwear in Sialkot, Pakistan — 17 categories, 102 catalog designs, free mockup in 24 hours, minimums from 10 pieces on teamwear, shipped worldwide." />
 <meta property="og:url" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/about/" />
-<meta property="og:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/basketball-a.webp" />
+<meta property="og:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/about-factory.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="About Irtaza Sports — Custom Sportswear Manufacturer in Sialkot, Pakistan" />
 <meta name="twitter:description" content="Irtaza Sports is a manufacturer &amp; exporter of custom teamwear in Sialkot, Pakistan — 17 categories, 102 catalog designs, free mockup in 24 hours, minimums from 10 pieces on teamwear, shipped worldwide." />
-<meta name="twitter:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/basketball-a.webp" />
+<meta name="twitter:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/about-factory.webp" />
 <meta name="geo.region" content="PK-PB" />
 <meta name="geo.placename" content="Sialkot" />
 <link rel="icon" href="../favicon.ico" sizes="any" />
@@ -177,6 +177,31 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
   .msg-dock.open .msg-toggle .tic{transform:rotate(45deg)}
   .wa-float{display:none!important}
   @media(max-width:560px){.msg-dock{right:14px}.msg-toggle{font-size:13px;padding-right:16px}}
+
+  /* header: nav links never wrap mid-word on laptop widths */
+  nav.main a{white-space:nowrap}
+  /* redesigned About — full-bleed factory photo hero + craft photo + red stats band */
+  .page-hero{position:relative;border-radius:28px;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(380px,52vh,520px);padding:0;margin-top:16px;background:#0b0b0c}
+  .page-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+  .page-hero .scrim{position:absolute;inset:0;background:linear-gradient(80deg,rgba(11,11,12,.9) 0%,rgba(11,11,12,.58) 48%,rgba(11,11,12,.06) 80%)}
+  .page-hero .inner{position:relative;z-index:1;padding:clamp(28px,4.6vw,54px);max-width:660px}
+  .page-hero::before,.page-hero::after{display:none}
+  .page-hero h1{color:#fff;font-size:clamp(40px,6vw,68px)}
+  .page-hero .kick{color:#ff5a52}
+  .page-hero p.lead{color:#e8e2d2;font-size:16.5px;line-height:1.65;margin:18px 0 0;max-width:560px}
+  @media(max-width:560px){.page-hero{border-radius:20px;min-height:340px}.page-hero .scrim{background:linear-gradient(84deg,rgba(11,11,12,.92) 0%,rgba(11,11,12,.66) 62%,rgba(11,11,12,.25) 100%)}}
+  .about-photo{margin:0;position:relative}
+  .about-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:1px solid var(--line);box-shadow:0 18px 34px rgba(20,16,4,.14)}
+  .about-photo figcaption{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--ink);border-radius:999px;padding:10px 18px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;max-width:calc(100% - 32px)}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;margin-top:36px;background:var(--red);border-radius:20px;overflow:hidden}
+  @media(min-width:800px){.about-stats{grid-template-columns:repeat(4,1fr)}}
+  .astat{padding:26px 24px;color:#fff;border-top:1px solid rgba(255,255,255,.22)}
+  .astat:nth-child(-n+2){border-top:0}
+  @media(min-width:800px){.astat{border-top:0;border-left:1px solid rgba(255,255,255,.22)}.astat:first-child{border-left:0}}
+  @media(max-width:799px){.astat:nth-child(even){border-left:1px solid rgba(255,255,255,.22)}}
+  .astat b{font-family:var(--disp);font-size:38px;display:block;line-height:1;color:#fff}
+  .astat b em{font-style:normal;color:#ffd9d6}
+  .astat span{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#ffe3e1;display:block;margin-top:9px}
 </style>
 </head>
 <body>
@@ -199,22 +224,30 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / <span aria-current="page">About</span></nav>
     <div class="page-hero">
-      <div class="kick">About Irtaza Sports</div>
-      <h1>Made in Sialkot.<br />Worn Worldwide.</h1>
-      <div class="rule"></div>
+      <img src="../assets/about-factory.webp" srcset="../assets/about-factory-md.webp 1100w, ../assets/about-factory.webp 1920w" sizes="100vw" alt="Inside the Irtaza Sports stitching unit in Sialkot — rows of sewing machines producing red and black team jerseys" loading="lazy" />
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="inner">
+        <div class="kick">About Irtaza Sports</div>
+        <h1>Made in Sialkot.<br />Worn Worldwide.</h1>
+        <p class="lead">A manufacturer &amp; exporter of custom teamwear from Sialkot, Pakistan — seventeen categories, 102 catalog designs, and one factory behind every order.</p>
+      </div>
     </div>
-    <div class="about-grid">
+    <div class="about-grid" style="margin-top:44px">
       <div>
         <p>Irtaza Sports is a manufacturer and exporter of custom teamwear based in Sialkot, Pakistan — the city that stitches and supplies a large share of the world's sporting goods. From our unit on Zafarwal Road we produce complete uniform programs for clubs, schools, academies, leagues and retailers.</p>
         <p>Our range covers seventeen categories: basketball, baseball, softball and American football uniforms, hoodies, sweatshirts, tracksuits, leather jackets, gym wear, rash guards, MMA shorts, gloves, caps, backpacks, windbreaker sets, socks and duffle bags. Teamwear is fully sublimated or finished with tackle twill; headwear and outerwear carry embroidered and chenille branding — and every garment leaves with your club's identity built in, not bolted on.</p>
         <p>We work the way serious buyers expect: a digital mockup before you commit, a physical sample before bulk, per-category minimums (10 pieces on teamwear, 20 pairs on gloves, 24 on caps), and honest lead times confirmed on a written factory quotation for every order.</p>
       </div>
-      <div class="stat-grid">
-        <div class="stat"><b>17</b><span>Product Categories</span></div>
-        <div class="stat"><b>102</b><span>Catalog Designs</span></div>
-        <div class="stat"><b>24<em>H</em></b><span>Free Mockup Turnaround</span></div>
-        <div class="stat"><b>10</b><span>Piece Minimum — Teamwear</span></div>
-      </div>
+      <figure class="about-photo">
+        <img src="../assets/about-craft.webp" srcset="../assets/about-craft-md.webp 1100w, ../assets/about-craft.webp 1920w" sizes="(max-width:960px) 100vw, 560px" alt="Craftsmanship close-up — hands guiding a black hoodie under an embroidery machine as a red crest is stitched" loading="lazy" />
+        <figcaption>Embroidery · Tackle Twill · Chenille</figcaption>
+      </figure>
+    </div>
+    <div class="about-stats">
+      <div class="astat"><b>17</b><span>Product Categories</span></div>
+      <div class="astat"><b>102</b><span>Catalog Designs</span></div>
+      <div class="astat"><b>24<em>H</em></b><span>Free Mockup Turnaround</span></div>
+      <div class="astat"><b>10</b><span>Piece Minimum — Teamwear</span></div>
     </div>
   </div>
   <section class="block">

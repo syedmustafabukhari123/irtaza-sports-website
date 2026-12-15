@@ -155,8 +155,27 @@
   nav.main{margin-left:auto;margin-right:auto;display:none;align-items:stretch;height:76px}
   @media(min-width:1024px){nav.main{display:flex}}
   nav.main>div,nav.main>a{display:flex;align-items:center}
-  .nlink{font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em;font-size:15px;font-weight:500;color:var(--text);text-decoration:none;padding:0 18px;height:76px;display:flex;align-items:center;gap:6px;background:none;border:0}
+  .nlink{font-family:var(--disp);text-transform:uppercase;letter-spacing:.14em;font-size:15px;font-weight:500;color:var(--text);text-decoration:none;padding:0 18px;height:76px;display:flex;align-items:center;gap:6px;background:none;border:0;white-space:nowrap}
   .nlink:hover{color:var(--red)}
+  /* laptop fit (1024–1500px): the whole bar — logo, all seven nav
+     links, search and the quote pill — must hold ONE line at the
+     same baseline. Without this the widest link, "Contact Us",
+     wrapped onto a second line and dropped below the bar (the
+     reported bug). Links never wrap (nowrap above) and the bar
+     tightens its spacing/font just enough to fit 1024–1500px. */
+  @media(min-width:1024px) and (max-width:1500px){
+    .hbar{gap:12px}
+    .brand{gap:10px}
+    .brand-name{font-size:19px}
+    .brand-sub{letter-spacing:.26em}
+    .nlink{padding:0 11px;font-size:14px;letter-spacing:.1em}
+    .quote-pill{padding:10px 17px;font-size:13.5px}
+    header.site .icon-btn{width:42px;height:42px}
+  }
+  @media(min-width:1024px) and (max-width:1180px){
+    .nlink{padding:0 8px;font-size:13.5px;letter-spacing:.07em}
+    .brand-name{font-size:17.5px}
+  }
   /* ---------- Products mega-menu (desktop) ----------
      A wide, centred panel under the header showing ALL 17
      categories at once. Rows are compact enough that the whole
@@ -908,6 +927,109 @@
   ol.gsteps li::before{content:counter(gstep,decimal-leading-zero);position:absolute;left:0;top:0;font-family:var(--disp);font-weight:700;font-size:16px;color:#fff;background:var(--red);border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
   ol.gsteps li strong{display:block;font-family:var(--disp);text-transform:uppercase;letter-spacing:.05em;font-size:16px;color:var(--text);margin-bottom:2px}
   .hp-field{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;pointer-events:none!important}
+
+  /* ============================================================
+     Redesigned info pages — each page gets its OWN layout instead
+     of the shared black band: FAQ = split hero + sticky help rail,
+     Guides = photo strip + alternating editorial cards, About =
+     full-bleed factory photo hero + red stats band, Contact =
+     split hero with location chip + light contact cards.
+     ============================================================ */
+  /* ---------- FAQ ---------- */
+  .faq-hero{display:grid;gap:30px;margin-top:28px;align-items:center}
+  @media(min-width:960px){.faq-hero{grid-template-columns:1.04fr .96fr;gap:46px}}
+  .faq-hero h1{font-size:clamp(38px,5.4vw,62px);margin:14px 0 0}
+  .faq-hero .lead{font-size:16.5px;line-height:1.65;color:var(--text-soft);margin:18px 0 0;max-width:560px}
+  .faq-hero .kick{color:var(--red)}
+  .faq-photo{margin:0;position:relative}
+  .faq-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-2xl);border:1px solid var(--photo-line);box-shadow:var(--shadow)}
+  .faq-photo figcaption{position:absolute;left:16px;bottom:16px;background:var(--ink);color:#fff;border-radius:var(--r-pill);padding:10px 18px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;display:inline-flex;align-items:center;gap:9px;max-width:calc(100% - 32px)}
+  .faq-photo figcaption i{width:8px;height:8px;border-radius:50%;background:var(--wa);flex-shrink:0}
+  .faq-layout{display:grid;gap:30px;align-items:start}
+  @media(min-width:1024px){.faq-layout{grid-template-columns:minmax(0,1fr) 332px;gap:38px}}
+  .faq-aside{background:var(--ink);color:#fff;border-radius:var(--r-2xl);padding:28px 24px}
+  @media(min-width:1024px){.faq-aside{position:sticky;top:96px}}
+  .faq-aside h3{font-size:23px;margin:0 0 10px}
+  .faq-aside p{color:#cfcab8;line-height:1.65;font-size:14.5px;margin:0}
+  .faq-aside .acts{display:grid;gap:10px;margin-top:20px}
+  .faq-aside .acts .btn{width:100%}
+  .faq-aside .mini{margin-top:22px;border-top:1px solid var(--line-d)}
+  .faq-aside .mini div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-d);font-size:13.5px;color:#cfcab8}
+  .faq-aside .mini b{font-family:var(--disp);letter-spacing:.06em;color:#fff;font-weight:600;white-space:nowrap}
+  /* ---------- Guides ---------- */
+  .guides-hero{margin-top:28px}
+  .guides-hero h1{font-size:clamp(40px,6vw,68px);margin:14px 0 0}
+  .guides-hero .kick{color:var(--red)}
+  .guides-hero .lead{font-size:16.5px;line-height:1.65;color:var(--text-soft);max-width:780px;margin:18px 0 0}
+  .guides-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+  .guides-strip figure{margin:0;position:relative;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--photo-line)}
+  .guides-strip img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center}
+  .guides-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;background:linear-gradient(transparent,rgba(11,11,12,.8));color:#fff;font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px}
+  @media(max-width:560px){.guides-strip{gap:8px}.guides-strip figcaption{font-size:10.5px;padding:20px 9px 8px;letter-spacing:.07em}}
+  .guide-card{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2xl);overflow:hidden;margin-top:36px;scroll-margin-top:96px;box-shadow:0 10px 26px rgba(20,16,4,.06)}
+  @media(min-width:960px){
+    .guide-card{grid-template-columns:330px minmax(0,1fr)}
+    .guide-card.flip{grid-template-columns:minmax(0,1fr) 330px}
+    .guide-card.flip .guide-media{order:2}
+  }
+  .guide-media{background:var(--stage)}
+  .guide-media img{width:100%;height:100%;object-fit:cover;object-position:center}
+  @media(max-width:959px){.guide-media img{aspect-ratio:16/9}}
+  .guide-body{padding:clamp(24px,3.4vw,38px)}
+  .guide-body .kick{color:var(--red)}
+  .guide-body h2{font-size:clamp(26px,3.6vw,36px);margin:10px 0 0}
+  .guide-body h3{font-size:19px;letter-spacing:.04em;margin:26px 0 10px}
+  .guide-body p{font-size:15.5px;line-height:1.75;color:var(--text-soft);margin:14px 0 0}
+  .guide-body ul{margin:10px 0 0;padding-left:20px}
+  .guide-body li{font-size:15.5px;line-height:1.7;color:var(--text-soft);margin:6px 0}
+  .guide-body .gspecs{max-width:none}
+  .guide-body ol.gsteps{max-width:none}
+  /* ---------- About ---------- */
+  .about-hero{position:relative;margin-top:26px;border-radius:var(--r-3xl);overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(380px,52vh,520px)}
+  .about-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .about-hero .scrim{position:absolute;inset:0;background:linear-gradient(80deg,rgba(11,11,12,.9) 0%,rgba(11,11,12,.58) 48%,rgba(11,11,12,.06) 80%)}
+  .about-hero .inner{position:relative;z-index:1;padding:clamp(28px,4.6vw,54px);color:#fff;max-width:660px}
+  .about-hero .kick{color:#ff5a52}
+  .about-hero h1{font-size:clamp(40px,6vw,68px);margin:14px 0 0}
+  .about-hero .lead{font-size:16.5px;line-height:1.65;color:#e8e2d2;margin:18px 0 0;max-width:560px}
+  @media(max-width:560px){.about-hero{border-radius:var(--r-2xl);min-height:340px}.about-hero .scrim{background:linear-gradient(84deg,rgba(11,11,12,.92) 0%,rgba(11,11,12,.66) 62%,rgba(11,11,12,.25) 100%)}}
+  .about-photo{margin:0;position:relative}
+  .about-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-2xl);border:1px solid var(--photo-line);box-shadow:var(--shadow)}
+  .about-photo figcaption{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--ink);border-radius:var(--r-pill);padding:10px 18px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;max-width:calc(100% - 32px)}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;background:var(--red);border-radius:var(--r-2xl);overflow:hidden}
+  @media(min-width:800px){.about-stats{grid-template-columns:repeat(4,1fr)}}
+  .astat{padding:26px 24px;color:#fff;border-top:1px solid rgba(255,255,255,.22)}
+  .astat:nth-child(-n+2){border-top:0}
+  @media(min-width:800px){.astat{border-top:0;border-left:1px solid rgba(255,255,255,.22)}.astat:first-child{border-left:0}}
+  @media(max-width:799px){.astat:nth-child(even){border-left:1px solid rgba(255,255,255,.22)}}
+  .astat b{font-family:var(--disp);font-size:38px;display:block;line-height:1}
+  .astat b em{font-style:normal;color:#ffd9d6}
+  .astat span{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#ffe3e1;display:block;margin-top:9px}
+  /* ---------- Contact ---------- */
+  .contact-hero{display:grid;gap:30px;margin-top:28px;align-items:center}
+  @media(min-width:960px){.contact-hero{grid-template-columns:1.02fr .98fr;gap:46px}}
+  .contact-hero h1{font-size:clamp(38px,5.4vw,62px);margin:14px 0 0}
+  .contact-hero .kick{color:var(--red)}
+  .contact-hero .lead{font-size:16.5px;line-height:1.65;color:var(--text-soft);margin:18px 0 0;max-width:540px}
+  .contact-points{margin-top:24px;display:grid;border-top:1px solid var(--line)}
+  .contact-points div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--text-soft)}
+  .contact-points b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:13.5px;color:var(--text);white-space:nowrap}
+  .contact-photo{margin:0;position:relative}
+  .contact-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-2xl);border:1px solid var(--photo-line);box-shadow:var(--shadow)}
+  .loc-chip{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:var(--r-lg);padding:12px 18px 12px 12px;display:flex;gap:12px;align-items:center;box-shadow:0 16px 34px rgba(10,6,0,.28);max-width:calc(100% - 32px)}
+  .loc-chip .pin{width:40px;height:40px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .loc-chip .pin svg{width:20px;height:20px;fill:#fff;display:block}
+  .loc-chip b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:14.5px;display:block;line-height:1.15}
+  .loc-chip span{font-size:12.5px;color:var(--mut);display:block;margin-top:2px;line-height:1.35}
+  /* light contact cards (this page only — replaces the black cards) */
+  #view-contact .ccard{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:0 10px 24px rgba(20,16,4,.05)}
+  #view-contact .ccard .kick{color:var(--red-d)}
+  #view-contact .ccard p{color:var(--text-soft)}
+  #view-contact .ccard a.act{color:var(--red-d)}
+  #view-contact .ccard-wa{background:var(--ink);color:#fff;border-color:var(--ink)}
+  #view-contact .ccard-wa .kick{color:#ff5a52}
+  #view-contact .ccard-wa p{color:#cfcab8}
+  #view-contact .ccard-wa a.act{color:#fff}
   @media(max-width:560px){.page-band{border-radius:var(--r-2xl)}.page-cta{padding:24px 20px}}
 </style>
 </head>
@@ -1275,10 +1397,16 @@
 <div class="view" id="view-faq">
   <div class="wrap">
     <nav class="page-crumb" aria-label="Breadcrumb"><a href="#home" data-nav="home">Home</a> / <span aria-current="page">FAQ</span></nav>
-    <div class="page-band reveal">
-      <div class="kick">FAQ</div>
-      <h1>Frequently Asked Questions</h1>
-      <p class="lead">Everything buyers ask before ordering custom teamwear from Sialkot — minimums, free mockups, samples, production times, logo methods, pricing and worldwide shipping.</p>
+    <div class="faq-hero reveal">
+      <div>
+        <div class="kick">FAQ · Buyer Help Desk</div>
+        <h1>Frequently Asked Questions</h1>
+        <p class="lead">Everything buyers ask before ordering custom teamwear from Sialkot — minimums, free mockups, samples, production times, logo methods, pricing and worldwide shipping.</p>
+      </div>
+      <figure class="faq-photo">
+        <img src="assets/faq-desk.webp" srcset="assets/faq-desk-md.webp 1100w, assets/faq-desk.webp 1920w" sizes="(max-width:960px) 100vw, 560px" alt="The Irtaza Sports design desk — a basketball jersey mockup on the monitor, fabric swatch books, a folded red jersey and a measuring tape" loading="lazy" />
+        <figcaption><i aria-hidden="true"></i>Design desk · Sialkot</figcaption>
+      </figure>
     </div>
     <div class="quick-strip">
       <div class="quick-card reveal"><b>10 <em>pcs</em></b><span>Minimum on teamwear — mixed sizes count together</span></div>
@@ -1286,10 +1414,22 @@
       <div class="quick-card reveal"><b>15–25 <em>days</em></b><span>Typical bulk production, confirmed on your quotation</span></div>
     </div>
     <section class="block" style="padding:44px 0 0">
-      <div id="faqList" style="max-width:920px"></div>
-      <div class="page-cta reveal">
-        <div><h2>Still have a question?</h2><p>Message the factory on WhatsApp or open the contact page — send your design or tech pack and the design desk picks it up from there.</p></div>
-        <div class="acts"><a class="btn btn-red" href="#contact" data-nav="contact">Contact Us</a><a class="btn btn-wa" href="https://wa.me/923291633435?text=Hi%20Irtaza%20Sports%2C%20I%20have%20a%20question%20about%20custom%20teamwear." target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+      <div class="faq-layout">
+        <div id="faqList"></div>
+        <aside class="faq-aside reveal">
+          <h3>Still have a question?</h3>
+          <p>Message the factory on WhatsApp or open the contact page — send your design or tech pack and the design desk picks it up from there.</p>
+          <div class="acts">
+            <a class="btn btn-wa" href="https://wa.me/923291633435?text=Hi%20Irtaza%20Sports%2C%20I%20have%20a%20question%20about%20custom%20teamwear." target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a class="btn btn-line" href="#contact" data-nav="contact">Contact Us</a>
+          </div>
+          <div class="mini">
+            <div><span>Free mockup</span><b>24 hours</b></div>
+            <div><span>Physical sample</span><b>5–7 days</b></div>
+            <div><span>Bulk production</span><b>15–25 days</b></div>
+            <div><span>Shipping</span><b>Worldwide</b></div>
+          </div>
+        </aside>
       </div>
     </section>
   </div>
@@ -1299,10 +1439,15 @@
 <div class="view" id="view-guides">
   <div class="wrap">
     <nav class="page-crumb" aria-label="Breadcrumb"><a href="#home" data-nav="home">Home</a> / <span aria-current="page">Buyer's Guides</span></nav>
-    <div class="page-band reveal">
-      <div class="kick">Buyer's Guides</div>
+    <div class="guides-hero reveal">
+      <div class="kick">Buyer's Guides · From the Factory Floor</div>
       <h1>Buyer's Guides</h1>
       <p class="lead">Ordering custom teamwear from a factory overseas goes smoothly when you know what to decide up front. These six guides cover the fabrics, fits, logo methods, sizes and minimums behind every Irtaza Sports category — and exactly how an order moves from your first message to delivery.</p>
+      <div class="guides-strip">
+        <figure><img src="assets/basketball-1.webp" srcset="assets/basketball-1-md.webp 1100w, assets/basketball-1.webp 1200w" sizes="(max-width:700px) 33vw, 400px" alt="Irtaza Sports custom basketball uniform — purple and gold jersey and shorts set" loading="lazy" /><figcaption>Uniform Guides</figcaption></figure>
+        <figure><img src="assets/hoodies-1.webp" srcset="assets/hoodies-1-md.webp 1100w, assets/hoodies-1.webp 1200w" sizes="(max-width:700px) 33vw, 400px" alt="Irtaza Sports custom hoodie with embroidered chest branding" loading="lazy" /><figcaption>Sizing &amp; Fabrics</figcaption></figure>
+        <figure><img src="assets/guides-shipping.webp" srcset="assets/guides-shipping-md.webp 1100w, assets/guides-shipping.webp 1920w" sizes="(max-width:700px) 33vw, 400px" alt="Folded Irtaza Sports team kits packed into cartons, ready for worldwide dispatch" loading="lazy" /><figcaption>How Ordering Works</figcaption></figure>
+      </div>
     </div>
     <nav class="toc-chips" aria-label="Guides on this page">
       <button type="button" data-scrollto="guide-basketball">Basketball Uniforms</button>
@@ -1313,7 +1458,9 @@
       <button type="button" data-scrollto="guide-ordering">How to Order</button>
     </nav>
 
-    <section class="guide-sec reveal" id="guide-basketball">
+    <section class="guide-card reveal" id="guide-basketball">
+      <div class="guide-media"><img src="assets/basketball-1.webp" srcset="assets/basketball-1-md.webp 1100w, assets/basketball-1.webp 1200w" sizes="(max-width:960px) 100vw, 330px" alt="Irtaza Sports custom basketball uniform set — sublimated jersey and shorts" loading="lazy" /></div>
+      <div class="guide-body">
       <div class="kick">Guide 01 · Basketball</div>
       <h2>How to Buy Custom Basketball Uniforms</h2>
       <p>A basketball uniform order is a jersey-and-shorts set, and the two decisions that matter most are the decoration method and the fabric. Every Irtaza Sports set is cut from lightweight 100% polyester interlock at 220 GSM with breathable mesh side panels, and the design is built with full sublimation — your colours, arched team lettering, front and back numbers and player names printed directly into the fabric. Nothing cracks, peels or fades, wash after wash. Tackle twill is available on request, and the reversible design gives you a home and away kit in a single garment.</p>
@@ -1330,9 +1477,12 @@
         <div class="gspec"><span>Minimum order</span><strong>10 sets</strong></div>
       </div>
       <a class="range-link" href="#shop/basketball" data-nav="shop" data-cat="basketball">See the basketball range →</a>
+      </div>
     </section>
 
-    <section class="guide-sec reveal" id="guide-baseball-softball">
+    <section class="guide-card flip reveal" id="guide-baseball-softball">
+      <div class="guide-media"><img src="assets/baseball-1.webp" srcset="assets/baseball-1-md.webp 1100w, assets/baseball-1.webp 1200w" sizes="(max-width:960px) 100vw, 330px" alt="Irtaza Sports custom baseball uniform — button-up jersey with tackle-twill script and matching pants" loading="lazy" /></div>
+      <div class="guide-body">
       <div class="kick">Guide 02 · Baseball &amp; Softball</div>
       <h2>Baseball &amp; Softball Uniforms Buyer's Guide</h2>
       <p>A baseball uniform is a full button-up jersey with matching double-knit pants, cut from polyester double-knit at 260 GSM — structured enough to hold the traditional shape, light enough for a double-header. Script lettering and numbers go on in tackle twill, with embroidery as an option and contrast piping down the placket and pant legs. Softball fastpitch uniforms are cut in a women's athletic fit from 100% polyester interlock at 220 GSM, with full sublimation carrying bold chest lettering and numbers in your exact colours — in full-length pants or the classic knicker cut.</p>
@@ -1350,9 +1500,12 @@
       </div>
       <a class="range-link" href="#shop/baseball" data-nav="shop" data-cat="baseball">See the baseball range →</a>
       <a class="range-link" href="#shop/softball" data-nav="shop" data-cat="softball" style="margin-left:22px">See the softball range →</a>
+      </div>
     </section>
 
-    <section class="guide-sec reveal" id="guide-football">
+    <section class="guide-card reveal" id="guide-football">
+      <div class="guide-media"><img src="assets/football-1.webp" srcset="assets/football-1-md.webp 1100w, assets/football-1.webp 1200w" sizes="(max-width:960px) 100vw, 330px" alt="Irtaza Sports custom American football uniform — game jersey and pants" loading="lazy" /></div>
+      <div class="guide-body">
       <div class="kick">Guide 03 · American Football</div>
       <h2>American Football Uniforms Buyer's Guide</h2>
       <p>A football uniform has to survive a season of hits, so the fabric and the lettering do the heavy work. Jerseys are cut from heavy spandex-tricot mesh at a 300 GSM playing weight, with the stretch and recovery a pro-cut game jersey needs, and pants come with integrated-pad options. Numbers and lettering are sewn on in tackle twill over sublimated colour panels in your team's exact colours, with player names across the back.</p>
@@ -1369,9 +1522,12 @@
         <div class="gspec"><span>Minimum order</span><strong>10 sets</strong></div>
       </div>
       <a class="range-link" href="#shop/football" data-nav="shop" data-cat="football">See the American football range →</a>
+      </div>
     </section>
 
-    <section class="guide-sec reveal" id="guide-hoodies-tracksuits">
+    <section class="guide-card flip reveal" id="guide-hoodies-tracksuits">
+      <div class="guide-media"><img src="assets/tracksuits-1.webp" srcset="assets/tracksuits-1-md.webp 1100w, assets/tracksuits-1.webp 1200w" sizes="(max-width:960px) 100vw, 330px" alt="Irtaza Sports custom tracksuit set — zip jacket and tapered pants with embroidered crest" loading="lazy" /></div>
+      <div class="guide-body">
       <div class="kick">Guide 04 · Hoodies &amp; Tracksuits</div>
       <h2>Hoodies &amp; Tracksuits Buyer's Guide</h2>
       <p>The playing kit gets the photos, but hoodies and tracksuits are what your team actually lives in. Hoodies are cut from cotton-poly fleece at 320 GSM with a brushed-soft inside, in pullover, full-zip and panelled styles, branded the traditional way — embroidered chest marks and chenille patches. Tracksuits are full sets in polyester tricot and microfibre with a breathable mesh lining, an embroidered chest crest and sublimation panel options — light enough for warm-ups, structured enough for travel days.</p>
@@ -1389,9 +1545,12 @@
       </div>
       <a class="range-link" href="#shop/hoodies" data-nav="shop" data-cat="hoodies">See the hoodies range →</a>
       <a class="range-link" href="#shop/tracksuits" data-nav="shop" data-cat="tracksuits" style="margin-left:22px">See the tracksuits range →</a>
+      </div>
     </section>
 
-    <section class="guide-sec reveal" id="guide-sizing">
+    <section class="guide-card reveal" id="guide-sizing">
+      <div class="guide-media"><img src="assets/customizer-jersey.webp" srcset="assets/customizer-jersey-md.webp 1100w, assets/customizer-jersey.webp 1200w" sizes="(max-width:960px) 100vw, 330px" alt="Irtaza Sports custom jersey laid flat — the base garment for the kit customizer" loading="lazy" /></div>
+      <div class="guide-body">
       <div class="kick">Guide 05 · Sizing &amp; Fabrics</div>
       <h2>Sizing &amp; Fabric Guide</h2>
       <p>Two things decide whether a custom order fits your team and your sport: the size run and the fabric weight. Every order allows mixed sizes inside one design, and all sizes count toward the same minimum — send one roster list with each player's size, name and number, and the factory cuts the run exactly as listed. If fit is critical, order a single sample first: it is produced in about 5–7 days so you can check fit, fabric and print quality before committing to bulk.</p>
@@ -1409,9 +1568,12 @@
         <div class="gspec"><span>Leather · Gloves · Caps</span><strong>Genuine sheepskin leather jackets · grain and split leather gloves by trade · acrylic and cotton twill caps with 3D puff or flat embroidery</strong></div>
       </div>
       <a class="range-link" href="#faq" data-nav="faq">More answers in the FAQ →</a>
+      </div>
     </section>
 
-    <section class="guide-sec reveal" id="guide-ordering">
+    <section class="guide-card flip reveal" id="guide-ordering">
+      <div class="guide-media"><img src="assets/guides-shipping.webp" srcset="assets/guides-shipping-md.webp 1100w, assets/guides-shipping.webp 1920w" sizes="(max-width:960px) 100vw, 330px" alt="Folded team kits in poly bags being packed into shipping cartons at the Sialkot factory" loading="lazy" /></div>
+      <div class="guide-body">
       <div class="kick">Guide 06 · Ordering</div>
       <h2>How to Order Custom Sportswear</h2>
       <p>Every order follows the same path, whether it is ten basketball sets or a full club kit with tracksuits, hoodies and caps. Nothing is produced until you approve it, and prices are quoted per order in writing — because every kit is custom, there are no list prices to guess from.</p>
@@ -1432,6 +1594,7 @@
         <div class="gspec"><span>Socks</span><strong>25 pairs per design</strong></div>
       </div>
       <a class="range-link" href="#contact" data-nav="contact">Start an order on the contact page →</a>
+      </div>
     </section>
 
     <div class="page-cta reveal">
@@ -1445,10 +1608,14 @@
 <div class="view" id="view-about">
   <div class="wrap">
     <nav class="page-crumb" aria-label="Breadcrumb"><a href="#home" data-nav="home">Home</a> / <span aria-current="page">About</span></nav>
-    <div class="page-band reveal">
-      <div class="kick">About Irtaza Sports</div>
-      <h1>Made in Sialkot.<br />Worn Worldwide.</h1>
-      <p class="lead">A manufacturer &amp; exporter of custom teamwear from Sialkot, Pakistan — seventeen categories, 102 catalog designs, and one factory behind every order.</p>
+    <div class="about-hero reveal">
+      <img src="assets/about-factory.webp" srcset="assets/about-factory-md.webp 1100w, assets/about-factory.webp 1920w" sizes="100vw" alt="Inside the Irtaza Sports stitching unit in Sialkot — rows of sewing machines producing red and black team jerseys" loading="lazy" />
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="inner">
+        <div class="kick">About Irtaza Sports</div>
+        <h1>Made in Sialkot.<br />Worn Worldwide.</h1>
+        <p class="lead">A manufacturer &amp; exporter of custom teamwear from Sialkot, Pakistan — seventeen categories, 102 catalog designs, and one factory behind every order.</p>
+      </div>
     </div>
     <section class="block" style="padding:48px 0 0">
       <div class="about-grid">
@@ -1457,12 +1624,16 @@
           <p>Our range covers seventeen categories: basketball, baseball, softball and American football uniforms, hoodies, sweatshirts, tracksuits, leather jackets, gym wear, rash guards, MMA shorts, gloves, caps, backpacks, windbreaker sets, socks and duffle bags. Teamwear is fully sublimated or finished with tackle twill; headwear and outerwear carry embroidered and chenille branding — and every garment leaves with your club's identity built in, not bolted on.</p>
           <p>We work the way serious buyers expect: a digital mockup before you commit, a physical sample before bulk, per-category minimums (10 pieces on teamwear, 20 pairs on gloves, 24 on caps), and honest lead times confirmed on a written factory quotation for every order.</p>
         </div>
-        <div class="stat-grid reveal">
-          <div class="stat"><b>17</b><span>Product Categories</span></div>
-          <div class="stat"><b>102</b><span>Catalog Designs</span></div>
-          <div class="stat"><b>24<em>H</em></b><span>Free Mockup Turnaround</span></div>
-          <div class="stat"><b>10</b><span>Piece Minimum — Teamwear</span></div>
-        </div>
+        <figure class="about-photo reveal">
+          <img src="assets/about-craft.webp" srcset="assets/about-craft-md.webp 1100w, assets/about-craft.webp 1920w" sizes="(max-width:960px) 100vw, 560px" alt="Craftsmanship close-up — hands guiding a black hoodie under an embroidery machine as a red crest is stitched" loading="lazy" />
+          <figcaption>Embroidery · Tackle Twill · Chenille</figcaption>
+        </figure>
+      </div>
+      <div class="about-stats reveal">
+        <div class="astat"><b>17</b><span>Product Categories</span></div>
+        <div class="astat"><b>102</b><span>Catalog Designs</span></div>
+        <div class="astat"><b>24<em>H</em></b><span>Free Mockup Turnaround</span></div>
+        <div class="astat"><b>10</b><span>Piece Minimum — Teamwear</span></div>
       </div>
     </section>
     <section class="block" style="padding:56px 0 0">
@@ -1510,14 +1681,28 @@
 <div class="view" id="view-contact">
   <div class="wrap">
     <nav class="page-crumb" aria-label="Breadcrumb"><a href="#home" data-nav="home">Home</a> / <span aria-current="page">Contact</span></nav>
-    <div class="page-band reveal">
-      <div class="kick">Contact Us</div>
-      <h1>Talk to the Factory</h1>
-      <p class="lead">Fastest reply is WhatsApp — send your design or tech pack and the design desk picks it up from there. Email and the enquiry form below reach the same desk.</p>
+    <div class="contact-hero reveal">
+      <div>
+        <div class="kick">Contact Us</div>
+        <h1>Talk to the Factory</h1>
+        <p class="lead">Fastest reply is WhatsApp — send your design or tech pack and the design desk picks it up from there. Email and the enquiry form below reach the same desk.</p>
+        <div class="contact-points">
+          <div><b>WhatsApp</b><span>+92 329 1633435 — fastest reply</span></div>
+          <div><b>Email</b><span>irtazasport@gmail.com</span></div>
+          <div><b>Free mockup</b><span>Within 24 hours of your message</span></div>
+        </div>
+      </div>
+      <figure class="contact-photo">
+        <img src="assets/contact-desk.webp" srcset="assets/contact-desk-md.webp 1100w, assets/contact-desk.webp 1920w" sizes="(max-width:960px) 100vw, 580px" alt="The Irtaza Sports export desk in Sialkot — folded red and black team kits and caps on the shelves, laptop open for buyer enquiries" loading="lazy" />
+        <div class="loc-chip">
+          <span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+          <span><b>Sialkot, Pakistan</b><span>Jodhay Wali, Kalan, Zafarwal Road — shipping worldwide</span></span>
+        </div>
+      </figure>
     </div>
     <section class="block" style="padding:40px 0 0">
       <div class="contact-grid">
-        <div class="ccard reveal"><div class="kick">WhatsApp / Phone</div><h3>+92 329 1633435</h3><p>Message or call the factory directly. Share your design, sizes and quantity for the quickest quotation.</p><a class="act" href="https://wa.me/923291633435" target="_blank" rel="noopener">Chat on WhatsApp →</a></div>
+        <div class="ccard ccard-wa reveal"><div class="kick">WhatsApp / Phone</div><h3>+92 329 1633435</h3><p>Message or call the factory directly. Share your design, sizes and quantity for the quickest quotation.</p><a class="act" href="https://wa.me/923291633435" target="_blank" rel="noopener">Chat on WhatsApp →</a></div>
         <div class="ccard reveal"><div class="kick">Email</div><h3 class="no-upper">irtazasport@gmail.com</h3><p>Send tech packs, artwork files and purchase enquiries by email — we reply with a written factory quotation.</p><a class="act" href="mailto:irtazasport@gmail.com">Write an Email →</a></div>
         <div class="ccard reveal"><div class="kick">Factory Address</div><h3>Sialkot, Pakistan</h3><p>Jodhay Wali, Kalan, Zafarwal Road,<br />Sialkot, Pakistan.</p><a class="act" href="#quote" data-nav="quote">Request a Quote →</a></div>
       </div>

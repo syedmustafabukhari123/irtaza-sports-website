@@ -15,11 +15,11 @@
 <meta property="og:title" content="FAQ — Ordering Custom Teamwear from Irtaza Sports | MOQ, Mockups, Shipping" />
 <meta property="og:description" content="Answers to buyer questions about ordering custom teamwear from Irtaza Sports, Sialkot: minimum order quantities, free mockups in 24 hours, samples in 5–7 days, production times, logo methods and worldwide shipping." />
 <meta property="og:url" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/faq/" />
-<meta property="og:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/basketball-a.webp" />
+<meta property="og:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/faq-desk.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="FAQ — Ordering Custom Teamwear from Irtaza Sports | MOQ, Mockups, Shipping" />
 <meta name="twitter:description" content="Answers to buyer questions about ordering custom teamwear from Irtaza Sports, Sialkot: minimum order quantities, free mockups in 24 hours, samples in 5–7 days, production times, logo methods and worldwide shipping." />
-<meta name="twitter:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/basketball-a.webp" />
+<meta name="twitter:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/faq-desk.webp" />
 <meta name="geo.region" content="PK-PB" />
 <meta name="geo.placename" content="Sialkot" />
 <link rel="icon" href="../favicon.ico" sizes="any" />
@@ -168,6 +168,34 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
   .msg-dock.open .msg-toggle .tic{transform:rotate(45deg)}
   .wa-float{display:none!important}
   @media(max-width:560px){.msg-dock{right:14px}.msg-toggle{font-size:13px;padding-right:16px}}
+
+  /* header: nav links never wrap mid-word on laptop widths */
+  nav.main a{white-space:nowrap}
+  /* redesigned FAQ — light split hero + sticky help rail (replaces the shared black band) */
+  .page-hero{background:transparent;color:var(--ink);border-radius:0;padding:10px 0 0;margin-top:6px;overflow:visible}
+  .page-hero::before,.page-hero::after{display:none}
+  .page-hero h1{color:var(--ink)}
+  .page-hero .kick{color:var(--red)}
+  .page-hero p.lead{color:#3d3a31}
+  .faq-hero-grid{display:grid;gap:28px;align-items:center}
+  @media(min-width:960px){.faq-hero-grid{grid-template-columns:1.04fr .96fr;gap:44px}}
+  .faq-photo{margin:0;position:relative}
+  .faq-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:1px solid var(--line);box-shadow:0 18px 34px rgba(20,16,4,.14)}
+  .faq-photo figcaption{position:absolute;left:16px;bottom:16px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;display:inline-flex;align-items:center;gap:9px;max-width:calc(100% - 32px)}
+  .faq-photo figcaption i{width:8px;height:8px;border-radius:50%;background:var(--wa);flex-shrink:0}
+  .faq-layout{display:grid;gap:28px;align-items:start;margin-top:28px}
+  @media(min-width:1024px){.faq-layout{grid-template-columns:minmax(0,1fr) 332px;gap:36px}}
+  .faq-layout .faq-list{max-width:none;margin:0}
+  .faq-aside{background:var(--ink);color:#fff;border-radius:20px;padding:28px 24px}
+  @media(min-width:1024px){.faq-aside{position:sticky;top:96px}}
+  .faq-aside h3{font-size:23px;margin:0 0 10px;color:#fff}
+  .faq-aside p{color:#cfcab8;line-height:1.65;font-size:14.5px;margin:0}
+  .faq-aside .acts{display:grid;gap:10px;margin-top:20px}
+  .faq-aside .mini{margin-top:22px;border-top:1px solid #2c2c2f}
+  .faq-aside .mini div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #2c2c2f;font-size:13.5px;color:#cfcab8}
+  .faq-aside .mini b{font-family:var(--disp);letter-spacing:.06em;color:#fff;font-weight:600;white-space:nowrap}
+  .btn-line{border-color:#fff;color:#fff;background:transparent}
+  .btn-line:hover{background:#fff;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -190,11 +218,20 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / <span aria-current="page">FAQ</span></nav>
     <div class="page-hero">
-      <div class="kick">FAQ</div>
-      <h1>Frequently Asked Questions</h1>
-      <div class="rule"></div>
-      <p class="lead">Everything buyers ask before ordering custom teamwear from Sialkot — minimums, free mockups, samples, production times, logo methods, pricing and worldwide shipping.</p>
+      <div class="faq-hero-grid">
+        <div>
+          <div class="kick">FAQ · Buyer Help Desk</div>
+          <h1>Frequently Asked Questions</h1>
+          <div class="rule"></div>
+          <p class="lead">Everything buyers ask before ordering custom teamwear from Sialkot — minimums, free mockups, samples, production times, logo methods, pricing and worldwide shipping.</p>
+        </div>
+        <figure class="faq-photo">
+          <img src="../assets/faq-desk.webp" srcset="../assets/faq-desk-md.webp 1100w, ../assets/faq-desk.webp 1920w" sizes="(max-width:960px) 100vw, 560px" alt="The Irtaza Sports design desk — a basketball jersey mockup on the monitor, fabric swatch books, a folded red jersey and a measuring tape" loading="lazy" />
+          <figcaption><i aria-hidden="true"></i>Design desk · Sialkot</figcaption>
+        </figure>
+      </div>
     </div>
+    <div class="faq-layout">
     <div class="faq-list">
       <details class="faq"><summary>What is the minimum order quantity?</summary><div class="a">Most teamwear starts at just 10 pieces per design. Caps start at 24 pieces, backpacks at 25 pieces, windbreaker sets at 15 sets, socks at 25 pairs, duffle bags at 25 pieces and gloves at 20 pairs. Mixed sizes inside one design count toward the same minimum.</div></details>
       <details class="faq"><summary>Do I get a mockup before paying?</summary><div class="a">Yes — send your design, colours or even a reference photo and our design desk returns a free digital mockup within 24 hours. Production only starts once you approve it.</div></details>
@@ -203,6 +240,21 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
       <details class="faq"><summary>Which logo methods do you offer?</summary><div class="a">Full sublimation for teamwear, tackle twill for baseball and football lettering and numbers, embroidery and chenille for hoodies, tracksuits, leather and caps, and heat-transfer print for stretch gym wear and rash guards.</div></details>
       <details class="faq"><summary>Do you ship internationally?</summary><div class="a">Yes — orders ship worldwide from Sialkot by air courier or cargo, packed and labelled per team or per player as you request.</div></details>
       <details class="faq"><summary>How do I get a price?</summary><div class="a">Prices are quoted per order because every kit is custom. Use the Request a Quote form or WhatsApp with your category, quantity and design — you receive a written factory quotation, and a free mockup within 24 hours.</div></details>
+    </div>
+    <aside class="faq-aside">
+      <h3>Still have a question?</h3>
+      <p>Message the factory on WhatsApp or use the contact page — send your design or tech pack and the design desk picks it up from there.</p>
+      <div class="acts">
+        <a class="btn btn-wa" href="https://wa.me/923291633435?text=Hi%20Irtaza%20Sports%2C%20I%20have%20a%20question%20about%20custom%20teamwear." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        <a class="btn btn-line" href="../contact/">Contact Us</a>
+      </div>
+      <div class="mini">
+        <div><span>Free mockup</span><b>24 hours</b></div>
+        <div><span>Physical sample</span><b>5–7 days</b></div>
+        <div><span>Bulk production</span><b>15–25 days</b></div>
+        <div><span>Shipping</span><b>Worldwide</b></div>
+      </div>
+    </aside>
     </div>
     <div class="others">
       <div class="kick">Keep Exploring</div>
@@ -226,10 +278,6 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
         <a href="../category/socks/">Socks</a>
         <a href="../category/duffle-bags/">Duffle Bags</a>
       </div>
-    </div>
-    <div class="cta">
-      <div><h2>Still have a question?</h2><p>Message the factory on WhatsApp or use the contact page — send your design or tech pack and the design desk picks it up from there.</p></div>
-      <div class="acts"><a class="btn btn-red" href="../contact/">Contact Us</a><a class="btn btn-wa" href="https://wa.me/923291633435?text=Hi%20Irtaza%20Sports%2C%20I%20have%20a%20question%20about%20custom%20teamwear." target="_blank" rel="noopener">Ask on WhatsApp</a></div>
     </div>
   </div>
 </main>

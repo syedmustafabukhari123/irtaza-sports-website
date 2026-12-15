@@ -15,11 +15,11 @@
 <meta property="og:title" content="Contact Irtaza Sports — Request a Quote | Custom Sportswear, Sialkot" />
 <meta property="og:description" content="Contact Irtaza Sports in Sialkot, Pakistan for a free mockup &amp; quote on custom teamwear. WhatsApp +92 329 1633435, email irtazasport@gmail.com — Jodhay Wali, Kalan, Zafarwal Road, Sialkot. Worldwide shipping." />
 <meta property="og:url" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/contact/" />
-<meta property="og:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/basketball-a.webp" />
+<meta property="og:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/contact-desk.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Contact Irtaza Sports — Request a Quote | Custom Sportswear, Sialkot" />
 <meta name="twitter:description" content="Contact Irtaza Sports in Sialkot, Pakistan for a free mockup &amp; quote on custom teamwear. WhatsApp +92 329 1633435, email irtazasport@gmail.com — Jodhay Wali, Kalan, Zafarwal Road, Sialkot. Worldwide shipping." />
-<meta name="twitter:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/basketball-a.webp" />
+<meta name="twitter:image" content="https://syedmustafabukhari123.github.io/irtaza-sports-website/assets/contact-desk.webp" />
 <meta name="geo.region" content="PK-PB" />
 <meta name="geo.placename" content="Sialkot" />
 <link rel="icon" href="../favicon.ico" sizes="any" />
@@ -197,6 +197,36 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
   .msg-dock.open .msg-toggle .tic{transform:rotate(45deg)}
   .wa-float{display:none!important}
   @media(max-width:560px){.msg-dock{right:14px}.msg-toggle{font-size:13px;padding-right:16px}}
+
+  /* header: nav links never wrap mid-word on laptop widths */
+  nav.main a{white-space:nowrap}
+  /* redesigned Contact — split hero with location chip + light contact cards */
+  .page-hero{background:transparent;color:var(--ink);border-radius:0;padding:10px 0 0;margin-top:6px;overflow:visible}
+  .page-hero::before,.page-hero::after{display:none}
+  .page-hero h1{color:var(--ink)}
+  .page-hero .kick{color:var(--red)}
+  .page-hero p.lead{color:#3d3a31;max-width:540px}
+  .contact-hero-grid{display:grid;gap:28px;align-items:center}
+  @media(min-width:960px){.contact-hero-grid{grid-template-columns:1.02fr .98fr;gap:44px}}
+  .contact-points{margin-top:22px;border-top:1px solid var(--line)}
+  .contact-points div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#3d3a31}
+  .contact-points b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:13.5px;color:var(--ink);white-space:nowrap}
+  .contact-photo{margin:0;position:relative}
+  .contact-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;border:1px solid var(--line);box-shadow:0 18px 34px rgba(20,16,4,.14)}
+  .loc-chip{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:12px;padding:12px 18px 12px 12px;display:flex;gap:12px;align-items:center;box-shadow:0 16px 34px rgba(10,6,0,.28);max-width:calc(100% - 32px)}
+  .loc-chip .pin{width:40px;height:40px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .loc-chip .pin svg{width:20px;height:20px;fill:#fff;display:block}
+  .loc-chip b{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:14.5px;display:block;line-height:1.15;color:var(--ink)}
+  .loc-chip span.tx{font-size:12.5px;color:var(--mut);display:block;margin-top:2px;line-height:1.35}
+  .contact-grid{margin-top:36px}
+  .ccard{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 24px rgba(20,16,4,.05)}
+  .ccard .kick{color:var(--red-d)}
+  .ccard p{color:#3d3a31}
+  .ccard a.act{color:var(--red-d)}
+  .ccard-wa{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .ccard-wa .kick{color:#ff5a52}
+  .ccard-wa p{color:#cfcab8}
+  .ccard-wa a.act{color:#fff}
 </style>
 </head>
 <body>
@@ -219,13 +249,29 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / <span aria-current="page">Contact</span></nav>
     <div class="page-hero">
-      <div class="kick">Contact Us</div>
-      <h1>Talk to the Factory</h1>
-      <div class="rule"></div>
-      <p class="lead">Fastest reply is WhatsApp — send your design or tech pack and the design desk picks it up from there.</p>
+      <div class="contact-hero-grid">
+        <div>
+          <div class="kick">Contact Us</div>
+          <h1>Talk to the Factory</h1>
+          <div class="rule"></div>
+          <p class="lead">Fastest reply is WhatsApp — send your design or tech pack and the design desk picks it up from there. Email and the enquiry form below reach the same desk.</p>
+          <div class="contact-points">
+            <div><b>WhatsApp</b><span>+92 329 1633435 — fastest reply</span></div>
+            <div><b>Email</b><span>irtazasport@gmail.com</span></div>
+            <div><b>Free mockup</b><span>Within 24 hours of your message</span></div>
+          </div>
+        </div>
+        <figure class="contact-photo">
+          <img src="../assets/contact-desk.webp" srcset="../assets/contact-desk-md.webp 1100w, ../assets/contact-desk.webp 1920w" sizes="(max-width:960px) 100vw, 580px" alt="The Irtaza Sports export desk in Sialkot — folded red and black team kits and caps on the shelves, laptop open for buyer enquiries" loading="lazy" />
+          <div class="loc-chip">
+            <span class="pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+            <span><b>Sialkot, Pakistan</b><span class="tx">Jodhay Wali, Kalan, Zafarwal Road — shipping worldwide</span></span>
+          </div>
+        </figure>
+      </div>
     </div>
     <div class="contact-grid">
-      <div class="ccard"><div class="kick">WhatsApp / Phone</div><h3>+92 329 1633435</h3><p>Message or call the factory directly. Share your design, sizes and quantity for the quickest quotation.</p><a class="act" href="https://wa.me/923291633435" target="_blank" rel="noopener">Chat on WhatsApp →</a></div>
+      <div class="ccard ccard-wa"><div class="kick">WhatsApp / Phone</div><h3>+92 329 1633435</h3><p>Message or call the factory directly. Share your design, sizes and quantity for the quickest quotation.</p><a class="act" href="https://wa.me/923291633435" target="_blank" rel="noopener">Chat on WhatsApp →</a></div>
       <div class="ccard"><div class="kick">Email</div><h3 class="no-upper">irtazasport@gmail.com</h3><p>Send tech packs, artwork files and purchase enquiries by email — we reply with a written factory quotation.</p><a class="act" href="mailto:irtazasport@gmail.com">Write an Email →</a></div>
       <div class="ccard"><div class="kick">Factory Address</div><h3>Sialkot, Pakistan</h3><p>Jodhay Wali, Kalan, Zafarwal Road,<br />Sialkot, Pakistan.</p><a class="act" href="../#quote">Request a Quote →</a></div>
     </div>
