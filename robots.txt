@@ -1,4 +1,29 @@
+# Irtaza Sports — robots.txt
+# All search and AI crawlers are welcome.
+
 User-agent: *
+Allow: /
+
+# AI search & assistants (explicitly allowed)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://syedmustafabukhari123.github.io/irtaza-sports-website/sitemap.xml
