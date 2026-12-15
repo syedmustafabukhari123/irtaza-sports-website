@@ -159,7 +159,12 @@
   .nlink:hover{color:var(--red)}
   /* ---------- Products mega-menu (desktop) ----------
      A wide, centred panel under the header showing ALL 17
-     categories at once — no scrolling inside the panel.
+     categories at once. Rows are compact enough that the whole
+     panel — header, all 6 grid rows and footer — fits inside
+     common laptop viewports (~700px tall) with no scrolling;
+     as a safety net on shorter windows the panel is capped at
+     the viewport height and scrolls internally with a visible
+     styled scrollbar, so every category stays reachable.
      Each item is a compact card: category thumbnail, name,
      design count and an arrow that slides in on hover.
      The panel is anchored to the header (the .dd wrapper is
@@ -180,10 +185,16 @@
     .dd-panel{display:block;top:84px;left:50%;width:min(1060px,calc(100% - 48px));min-width:0;
       background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:16px;
       box-shadow:0 28px 64px rgba(20,16,4,.22),0 4px 14px rgba(20,16,4,.08);
-      padding:18px 20px 14px;overflow:visible;
+      padding:14px 20px 10px;
+      max-height:calc(100vh - 96px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+      scrollbar-width:thin;scrollbar-color:var(--red) var(--surface-soft);
       opacity:0;visibility:hidden;pointer-events:none;
       transform:translateX(-50%) translateY(10px);
       transition:opacity .22s ease,transform .22s ease,visibility .22s}
+    .dd-panel::-webkit-scrollbar{width:8px}
+    .dd-panel::-webkit-scrollbar-track{background:var(--surface-soft);border-radius:0 16px 16px 0}
+    .dd-panel::-webkit-scrollbar-thumb{background:var(--red);border-radius:8px}
+    .dd-panel::-webkit-scrollbar-thumb:hover{background:var(--red-d)}
     .dd.open .dd-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
   }
   @media(hover:hover) and (min-width:1024px){
@@ -198,15 +209,15 @@
     .dd:hover #ddBtn{color:var(--red)}
     .dd:hover #ddBtn>span{transform:rotate(180deg)}
   }
-  .mega-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 4px 12px;border-bottom:1px solid var(--dd-line)}
+  .mega-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 4px 10px;border-bottom:1px solid var(--dd-line)}
   .mega-head-title{font-family:var(--disp);text-transform:uppercase;letter-spacing:.16em;font-size:13px;font-weight:600;color:var(--text)}
   .mega-head-title em{font-style:normal;color:var(--red)}
   .mega-head-count{font-size:12.5px;color:var(--mut);white-space:nowrap}
-  .mega-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:12px}
-  .mega-item{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid transparent;border-radius:12px;text-decoration:none;color:var(--text);min-height:62px;transition:background .18s ease,border-color .18s ease}
+  .mega-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-top:10px}
+  .mega-item{display:flex;align-items:center;gap:12px;padding:6px 10px;border:1px solid transparent;border-radius:12px;text-decoration:none;color:var(--text);min-height:50px;transition:background .18s ease,border-color .18s ease}
   .mega-item:hover,.mega-item:focus-visible{background:var(--surface-soft);border-color:var(--line);color:var(--text)}
   .mega-item:focus-visible{outline:2px solid var(--red);outline-offset:1px}
-  .mega-thumb{width:46px;height:46px;flex-shrink:0;border-radius:10px;overflow:hidden;background:var(--surface-soft);border:1px solid var(--dd-line)}
+  .mega-thumb{width:38px;height:38px;flex-shrink:0;border-radius:9px;overflow:hidden;background:var(--surface-soft);border:1px solid var(--dd-line)}
   .mega-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
   .mega-item:hover .mega-thumb img,.mega-item:focus-visible .mega-thumb img{transform:scale(1.08)}
   .mega-meta{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
@@ -215,13 +226,13 @@
   .mega-count{font-size:12px;color:var(--mut);line-height:1.3}
   .mega-arrow{color:var(--red);font-size:15px;line-height:1;flex-shrink:0;opacity:0;transform:translateX(-4px);transition:opacity .18s ease,transform .18s ease}
   .mega-item:hover .mega-arrow,.mega-item:focus-visible .mega-arrow{opacity:1;transform:translateX(0)}
-  .mega-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px;padding:12px 4px 2px;border-top:1px solid var(--dd-line)}
+  .mega-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:10px;padding:10px 4px 2px;border-top:1px solid var(--dd-line)}
   .mega-foot span{font-size:13px;color:var(--mut)}
   .mega-foot-link{font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:600;color:var(--red-d);text-decoration:none;white-space:nowrap}
   .mega-foot-link:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px}
   @media(min-width:1024px) and (max-width:1120px){
-    .mega-grid{gap:4px}
-    .mega-item{gap:9px;padding:8px}
+    .mega-grid{gap:3px}
+    .mega-item{gap:9px;padding:6px 8px}
     .mega-name{font-size:13.5px}
   }
   @media(prefers-reduced-motion:reduce){
