@@ -1,8 +1,0 @@
-{
-  "schema_version": "hatch.probe_ui_session.v1",
-  "socket": "/home/hatch/workspace/ts-spaces/irtaza-sports-website/.harness/probe-ui/sock",
-  "slug": "irtaza-sports-website",
-  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-e423f6dc-2d1b-496e-8f05-e2ecc817add2/",
-  "audit_session_id": "6bc51474-f664-4a80-87b3-4bd6a9355c43",
-  "pid": 7087
-}
