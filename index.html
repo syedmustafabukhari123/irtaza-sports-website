@@ -641,22 +641,58 @@
     .shop-about .shop-about-text{font-size:16px;line-height:1.7}
   }
 
-  /* product detail */
-  .pd-grid{display:grid;gap:36px}
-  @media(min-width:960px){.pd-grid{grid-template-columns:1.05fr .95fr}}
-  .pd-main{background:var(--stage);border:1px solid var(--stage-line);border-radius:var(--r-xl);box-shadow:var(--stage-shadow);padding:14px}
-  .pd-main img{width:100%;aspect-ratio:4/3.2;object-fit:cover;background:var(--img-bg);border:1px solid var(--photo-line);border-radius:var(--r-sm);box-shadow:var(--photo-shadow);filter:var(--photo-filter)}
-  .pd-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-  .pd-thumbs button{border:1px solid var(--stage-line);border-radius:var(--r-md);box-shadow:var(--stage-shadow);padding:5px;background:var(--stage);width:96px;height:76px;overflow:hidden}
-  .pd-thumbs button.on{border-color:var(--red);box-shadow:var(--stage-shadow),0 0 0 1px var(--red)}
-  .pd-thumbs img{width:100%;height:100%;object-fit:cover;border:1px solid var(--photo-line);border-radius:var(--r-xs);filter:var(--photo-filter)}
-  .pd-info h1,.pd-info h2{font-size:clamp(34px,5vw,54px);margin:10px 0 8px}
-  .pd-sku{letter-spacing:.2em;font-size:13px;color:var(--mut);text-transform:uppercase}
-  .spec{width:100%;border-collapse:collapse;margin:26px 0;border:1.5px solid var(--text)}
-  .spec caption{font-family:var(--disp);text-transform:uppercase;letter-spacing:.16em;text-align:left;background:#0b0b0c;color:#fff;padding:11px 16px;font-size:14px}
-  .spec th,.spec td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px;vertical-align:top;color:var(--text)}
-  .spec th{font-family:var(--disp);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;width:34%;background:var(--spec-head);font-weight:600}
+  /* product detail — PaceNexa-style balanced layout in Irtaza
+     colours: white photo card with the whole product contained
+     (never cropped) beside a calm details column — small red
+     category eyebrow, sensible title, SKU, description, key-fact
+     strip, light specification panel and clear quote actions.
+     Identical for every product, laptop and mobile alike. */
+  .pd-section{padding-top:30px;padding-bottom:96px}
+  .pd-grid{display:grid;gap:26px;align-items:start}
+  @media(min-width:960px){.pd-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
+  .pd-media,.pd-info{min-width:0}
+  .pd-main{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2xl);box-shadow:0 14px 34px rgba(20,16,4,.10);padding:18px}
+  .pd-main img{width:100%;aspect-ratio:1/1;max-height:min(66vh,580px);object-fit:contain;background:var(--surface);border-radius:var(--r-lg)}
+  .pd-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .pd-thumbs button{border:1px solid var(--line);border-radius:var(--r-md);padding:5px;background:var(--surface);width:84px;height:84px;min-width:44px;min-height:44px;overflow:hidden}
+  .pd-thumbs button.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+  .pd-thumbs img{width:100%;height:100%;object-fit:contain;border-radius:var(--r-xs)}
+  .pd-info .kick{letter-spacing:.2em}
+  .pd-info h1,.pd-info h2{font-size:clamp(28px,3.2vw,40px);line-height:1.06;margin:8px 0 6px;overflow-wrap:break-word}
+  .pd-sku{letter-spacing:.16em;font-size:12.5px;font-weight:700;color:var(--red-d);text-transform:uppercase}
+  .pd-desc{margin:14px 0 0;font-size:15.5px;line-height:1.7;color:var(--text-soft);max-width:62ch}
+  .pd-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 0;background:var(--surface-soft);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px}
+  .pd-facts div{min-width:0}
+  .pd-facts b{display:block;font-family:var(--disp);text-transform:uppercase;font-size:16px;font-weight:600;line-height:1.15;color:var(--text);overflow-wrap:break-word}
+  .pd-facts span{display:block;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}
+  .spec{width:100%;border-collapse:separate;border-spacing:0;margin:22px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+  .spec caption{font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;text-align:left;color:var(--text);padding:16px 18px 6px;font-size:15px;font-weight:600}
+  .spec th,.spec td{padding:10px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:var(--text);overflow-wrap:break-word}
+  .spec th{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);width:36%;padding-right:12px}
+  .spec td{font-size:14.5px;font-weight:600}
   .spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
+  .pd-actions{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+  .pd-actions .btn{width:100%}
+  .pd-actions-row{display:flex;gap:12px;flex-wrap:wrap}
+  .pd-actions-row .btn{flex:1 1 200px;width:auto}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-wa:hover{background:#1eb85a}
+  .btn-wa svg{width:20px;height:20px;fill:#fff;display:block;flex-shrink:0}
+  @media(max-width:959px){
+    .pd-section{padding-top:20px}
+    .pd-main{padding:12px}
+    .pd-main img{max-height:none}
+    .pd-thumbs button{width:72px;height:72px}
+    .pd-info h1,.pd-info h2{font-size:clamp(26px,7.4vw,34px)}
+    .pd-desc{font-size:15px}
+    .pd-facts{padding:12px;gap:8px}
+    .pd-facts b{font-size:14px}
+    .pd-facts span{font-size:10px;letter-spacing:.1em}
+    .spec th,.spec td{padding:9px 12px}
+    .spec td{font-size:13.5px}
+    .spec caption{padding:14px 12px 4px}
+    .pd-actions-row .btn{flex:1 1 100%}
+  }
   .swrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
   .cdot{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1.5px var(--input-line)}
 
@@ -821,6 +857,14 @@
     .msg-toggle{position:relative;width:56px;height:56px;min-height:56px;padding:0;justify-content:center;border-radius:50%}
     .msg-toggle>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   }
+  /* product detail view: readability first — the assistant
+     character stays hidden here and the Message Us dock collapses
+     to the same round icon button as on phones, so neither floats
+     over the description, specification table or quote buttons.
+     The in-page WhatsApp quote button is the primary action. */
+  body[data-view="product"] .chat-launcher{display:none!important}
+  body[data-view="product"] .msg-toggle{position:relative;width:56px;height:56px;min-height:56px;padding:0;justify-content:center;border-radius:50%}
+  body[data-view="product"] .msg-toggle>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   /* chatbot launcher — full 3D character (not a circle crop),
      right side above the dock; the speech bubble is part of the
@@ -1352,12 +1396,12 @@
 
 <!-- ================= PRODUCT DETAIL ================= -->
 <div class="view" id="view-product">
-  <section class="block" style="padding-top:44px">
+  <section class="block pd-section">
     <div class="wrap">
-      <a href="#shop/basketball" data-nav="shop" data-cat="basketball" id="pdBack" style="font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:13.5px;text-decoration:none;color:var(--red-d);display:inline-flex;align-items:center;min-height:44px">← Back to <span id="pdBackCat">Basketball</span></a>
-      <div class="pd-grid" style="margin-top:14px">
-        <div>
-          <div class="pd-main"><img id="pdImg" src="assets/basketball-a.webp" alt="IS-BSK-01 Pro Sublimation Basketball Uniform — custom basketball uniform by Irtaza Sport" decoding="async" sizes="(max-width: 960px) 94vw, 660px" /></div>
+      <a href="#shop/basketball" data-nav="shop" data-cat="basketball" id="pdBack" style="font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:13.5px;text-decoration:none;color:var(--red-d);display:inline-flex;align-items:center;min-height:44px">← Back to&nbsp;<span id="pdBackCat">Basketball</span></a>
+      <div class="pd-grid" style="margin-top:10px">
+        <div class="pd-media">
+          <div class="pd-main"><img id="pdImg" src="assets/basketball-a.webp" alt="IS-BSK-01 Pro Sublimation Basketball Uniform — custom basketball uniform by Irtaza Sport" decoding="async" sizes="(max-width: 960px) 94vw, 600px" /></div>
           <div class="fld" style="margin-top:20px;margin-bottom:0"><label>More Designs in This Category</label></div>
           <div class="pd-thumbs" id="pdThumbs"></div>
           <p class="note" style="margin-top:14px">The photos above are the other designs in this category's range — not colourways of this design. Your kit is produced in your exact colours, with your crest, names and numbers.</p>
@@ -1366,15 +1410,23 @@
           <div class="kick" style="color:var(--red)" id="pdCat">Basketball</div>
           <h2 id="pdName">Pro Sublimation Basketball Uniform</h2>
           <div class="pd-sku" id="pdSku">SKU · IS-BSK-01</div>
-          <p class="note" id="pdDesc" style="margin:10px 0 4px;line-height:1.65"></p>
+          <p class="pd-desc" id="pdDesc"></p>
+          <div class="pd-facts" id="pdFacts">
+            <div><b id="pdFactMoq">10 pieces</b><span>Minimum Order</span></div>
+            <div><b>24 Hours</b><span>Free Mockup</span></div>
+            <div><b>15–25 Days</b><span>Production</span></div>
+          </div>
           <table class="spec">
             <caption id="pdSpecCap">Specification — category standard, confirmed on your factory quotation</caption>
             <tbody id="pdSpec"></tbody>
           </table>
           <div class="fld" style="margin-bottom:6px"><label>Standard Colourways</label><div class="swrow" id="pdSwatches"></div><div class="note" id="pdSwNames"></div></div>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
-            <button class="btn btn-red" id="pdCustomize">Customize This Kit</button>
-            <button class="btn btn-line-dark" id="pdQuote">Request Quote</button>
+          <div class="pd-actions">
+            <a class="btn btn-wa" id="pdWhatsApp" href="https://wa.me/923291633435" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.6-.7c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>Get Quote on WhatsApp</a>
+            <div class="pd-actions-row">
+              <button class="btn btn-red" id="pdCustomize">Customize This Kit</button>
+              <button class="btn btn-line-dark" id="pdQuote">Request Quote</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2493,6 +2545,7 @@ function setMetaDesc(txt){
   var tt=document.querySelector('meta[name="twitter:title"]'); if(tt) tt.setAttribute("content",document.title);
 }
 function showView(name){
+  document.body.dataset.view=name;
   document.title = PAGE_TITLES[name] || HOME_TITLE;
   setMetaDesc(PAGE_DESCS[name] || HOME_DESC);
   ["home","shop","product","customize","quote","faq","guides","about","contact","privacy","terms"].forEach(function(v){
@@ -2587,6 +2640,8 @@ function goProduct(sku){
   var sw=document.getElementById("pdSwatches"); sw.innerHTML="";
   if (p.color && p.swatch){ sw.appendChild(el('<span class="cdot" style="background:'+p.swatch+'" title="'+p.color+'"></span>')); document.getElementById("pdSwNames").textContent=p.color+" — or any colour combination you specify."; }
   else { c.colors.forEach(function(col){ sw.appendChild(el('<span class="cdot" style="background:'+col[1]+'" title="'+col[0]+'"></span>')); }); document.getElementById("pdSwNames").textContent=c.colors.map(function(x){return x[0];}).join(" · ")+" — or any colour combination you specify."; }
+  document.getElementById("pdFactMoq").textContent=p.moq;
+  document.getElementById("pdWhatsApp").href="https://wa.me/923291633435?text="+encodeURIComponent("Hi Irtaza Sport, please quote me for "+p.name+" ("+p.sku+") — custom "+c.name.toLowerCase()+". Quantity: ");
   document.getElementById("pdCustomize").onclick=function(){ presetCustomize(c.id); location.hash="#customize"; };
   document.getElementById("pdQuote").onclick=function(){ presetQuote(c.id, p.sku); location.hash="#quote"; };
   showView("product");
@@ -3150,7 +3205,9 @@ observeReveals();
     return !!(m && m.classList.contains("open"));
   }
   function refreshLauncher(){
-    var show = !panelOpen && !heroVisible && !footerVisible && !menuOpen();
+    var pv = document.getElementById("view-product");
+    var onProduct = !!(pv && pv.classList.contains("active"));
+    var show = !panelOpen && !heroVisible && !footerVisible && !menuOpen() && !onProduct;
     launcher.classList.toggle("visible", show);
   }
   /* hidden over the homepage hero and at the footer — the PaceNexa
@@ -3172,6 +3229,8 @@ observeReveals();
   var mm = document.getElementById("mobileMenu");
   if (mm && "MutationObserver" in window){
     new MutationObserver(refreshLauncher).observe(mm, {attributes:true, attributeFilter:["class"]});
+    var pvEl = document.getElementById("view-product");
+    if (pvEl) new MutationObserver(refreshLauncher).observe(pvEl, {attributes:true, attributeFilter:["class"]});
   }
   window.addEventListener("hashchange", function(){ setTimeout(refreshLauncher, 80); });
   refreshLauncher();
