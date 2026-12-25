@@ -26,4 +26,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://syedmustafabukhari123.github.io/irtaza-sports-website/sitemap.xml
+Sitemap: https://irtazasport.com/sitemap.xml
