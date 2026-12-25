@@ -1,1 +1,1 @@
-# Irtaza Sports Website
+# Irtaza Sport Website

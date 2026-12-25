@@ -1,4 +1,4 @@
-# Irtaza Sports — robots.txt
+# Irtaza Sport — robots.txt
 # All search and AI crawlers are welcome.
 
 User-agent: *
