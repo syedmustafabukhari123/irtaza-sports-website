@@ -203,7 +203,17 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
   .guides-strip figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
   .guides-strip img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center}
   .guides-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;background:linear-gradient(transparent,rgba(11,11,12,.8));color:#fff;font-family:var(--disp);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px}
-  @media(max-width:560px){.guides-strip{gap:8px}.guides-strip figcaption{font-size:10.5px;padding:20px 9px 8px;letter-spacing:.07em}}
+  /* phones: the strip becomes a mosaic — one wide photo over two
+     half-width ones — instead of three squeezed thumbnails whose
+     square product shots were cropped top and bottom */
+  @media(max-width:700px){
+    .guides-strip{grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+    .guides-strip figure{min-width:0}
+    .guides-strip figure:first-child{grid-column:1/-1}
+    .guides-strip figure:first-child img{aspect-ratio:4/3}
+    .guides-strip figure:not(:first-child) img{aspect-ratio:1/1}
+    .guides-strip figcaption{font-size:12px;padding:28px 13px 11px;letter-spacing:.1em}
+  }
   .guide{display:grid;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;padding:0;margin-top:36px;box-shadow:0 10px 26px rgba(20,16,4,.06)}
   @media(min-width:960px){
     .guide{grid-template-columns:330px minmax(0,1fr)}
@@ -212,7 +222,11 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
   }
   .guide-media{background:#f6f1e5}
   .guide-media img{width:100%;height:100%;object-fit:cover}
-  @media(max-width:959px){.guide-media img{aspect-ratio:16/9}}
+  /* stacked cards: guide photos are square product shots, so a
+     16/9 banner crop cut the uniform's top and shorts off — show
+     the full frame on phones, a gentler 4/3 on tablets */
+  @media(max-width:959px){.guide>*{min-width:0}.guide-media img{height:auto;aspect-ratio:4/3;max-height:540px}}
+  @media(max-width:640px){.guide-media img{aspect-ratio:1/1}.guide{margin-top:26px;border-radius:16px}}
   .guide-body{padding:clamp(24px,3.4vw,38px)}
   .guide-body h2,.guide-body p,.guide-body ul,.guide-body .specs,.guide-body ol.steps{max-width:none}
 @media(max-width:560px){.brand img{height:36px}.brand-name{font-size:16.5px}.brand-sub{display:none}}
@@ -243,9 +257,9 @@ footer a{color:#c9c3b0;text-decoration:none}footer a:hover{color:var(--red)}
       <div class="rule"></div>
       <p class="lead">Ordering custom teamwear from a factory overseas goes smoothly when you know what to decide up front. These six guides cover the fabrics, fits, logo methods, sizes and minimums behind every Irtaza Sport category — and exactly how an order moves from your first message to delivery.</p>
       <div class="guides-strip">
-        <figure><img src="../assets/basketball-1.webp" srcset="../assets/basketball-1-md.webp 1100w, ../assets/basketball-1.webp 1200w" sizes="(max-width:700px) 33vw, 400px" alt="Irtaza Sport custom basketball uniform — purple and gold jersey and shorts set" loading="lazy" /><figcaption>Uniform Guides</figcaption></figure>
-        <figure><img src="../assets/hoodies-1.webp" srcset="../assets/hoodies-1-md.webp 1100w, ../assets/hoodies-1.webp 1200w" sizes="(max-width:700px) 33vw, 400px" alt="Irtaza Sport custom hoodie with embroidered chest branding" loading="lazy" /><figcaption>Sizing &amp; Fabrics</figcaption></figure>
-        <figure><img src="../assets/guides-shipping.webp" srcset="../assets/guides-shipping-md.webp 1100w, ../assets/guides-shipping.webp 1920w" sizes="(max-width:700px) 33vw, 400px" alt="Folded Irtaza Sport team kits packed into cartons, ready for worldwide dispatch" loading="lazy" /><figcaption>How Ordering Works</figcaption></figure>
+        <figure><img src="../assets/basketball-1.webp" srcset="../assets/basketball-1-md.webp 1100w, ../assets/basketball-1.webp 1200w" sizes="(max-width:700px) 100vw, 400px" alt="Irtaza Sport custom basketball uniform — purple and gold jersey and shorts set" loading="lazy" /><figcaption>Uniform Guides</figcaption></figure>
+        <figure><img src="../assets/hoodies-1.webp" srcset="../assets/hoodies-1-md.webp 1100w, ../assets/hoodies-1.webp 1200w" sizes="(max-width:700px) 50vw, 400px" alt="Irtaza Sport custom hoodie with embroidered chest branding" loading="lazy" /><figcaption>Sizing &amp; Fabrics</figcaption></figure>
+        <figure><img src="../assets/guides-shipping.webp" srcset="../assets/guides-shipping-md.webp 1100w, ../assets/guides-shipping.webp 1920w" sizes="(max-width:700px) 50vw, 400px" alt="Folded Irtaza Sport team kits packed into cartons, ready for worldwide dispatch" loading="lazy" /><figcaption>How Ordering Works</figcaption></figure>
       </div>
     </div>
     <nav class="toc" aria-label="Guides on this page">
